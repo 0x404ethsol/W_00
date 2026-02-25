@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.2.24"
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "ollama-mac/qwen3-synthesizer",
+        "fallbacks": [
+          "google/gemini-2.5-flash",
+          "openai-codex/gpt-5.3-codex",
+          "anthropic/claude-sonnet-4-6",
+          "anthropic/claude-opus-4-6"
+        ]
+      },
+      "models": {
+        "ollama-mac/qwen3-planner": {
+          "alias": "planner"
+        },
+        "ollama-mac/qwen3-critic": {
+          "alias": "critic"
+        },
+        "ollama-mac/qwen3-synthesizer": {
+          "alias": "synth"
+        },
+        "google/gemini-2.5-flash": {
+          "alias": "flash"
+        },
+        "openai-codex/gpt-5.3-codex": {
+          "alias": "codex"
+        },
+        "anthropic/claude-sonnet-4-6": {
+          "alias": "sonnet"
+        },
+        "anthropic/claude-opus-4-6": {
+          "alias": "opus"
+        }
+      },
+      "subagents": {
+        "model": "vast-vllm/qwen3-swarm-32b",
+        "maxConcurrent": 60,
+        "maxSpawnDepth": 3,
+        "maxChildrenPerAgent": 15,
+        "archiveAfterMinutes": 30
+      },
+      "heartbeat": {
+        "every": "30m",
+        "prompt": "Read HEARTBEAT.md. Reply HEARTBEAT_OK when clear; otherwise report blockers with remediation.",
+        "ackMaxChars": 300
+      }
+    }
+  },
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "ollama-mac": {
+        "baseUrl": "http://100.64.0.1:11434/v1",
+        "api": "openai-completions",
+        "apiKey": "${OLLAMA_DUMMY_KEY}",
+        "models": [
+          {
+            "id": "qwen3-planner",
+            "name": "Qwen3 Planner"
+          },
+          {
+            "id": "qwen3-critic",
+            "name": "Qwen3 Critic"
+          },
+          {
+            "id": "qwen3-synthesizer",
+            "name": "Qwen3 Synthesizer"
+          }
+        ]
+      },
+      "vast-vllm": {
+        "baseUrl": "${VAST_VLLM_BASE_URL}",
+        "api": "openai-completions",
+        "apiKey": "${VAST_VLLM_API_KEY}",
+        "models": [
+          {
+            "id": "qwen3-swarm-32b",
+            "name": "Qwen3 Swarm 32B"
+          }
+        ]
+      }
+    }
+  },
+  "channels": {
+    "discord": {
+      "enabled": true,
+      "token": "${DISCORD_BOT_TOKEN}",
+      "dmPolicy": "allowlist",
+      "allowFrom": [
+        "user:REPLACE_ME"
+      ],
+      "groupPolicy": "allowlist",
+      "streamMode": "partial",
+      "replyToMode": "off",
+      "allowBots": false
+    }
+  },
+  "tools": {
+    "web": {
+      "search": {
+        "enabled": true,
+        "maxResults": 5,
+        "timeoutSeconds": 20,
+        "cacheTtlMinutes": 15
+      },
+      "fetch": {
+        "enabled": true,
+        "maxChars": 50000,
+        "timeoutSeconds": 20,
+        "cacheTtlMinutes": 10,
+        "userAgent": "woo-runtime/4.2"
+      }
+    }
+  },
+  "browser": {
+    "enabled": true,
+    "evaluateEnabled": false,
+    "defaultProfile": "openclaw",
+    "profiles": {
+      "openclaw": {
+        "cdpPort": 18800,
+        "color": "#FF4500"
+      }
+    }
+  },
+  "gateway": {
+    "bind": "loopback",
+    "auth": {
+      "mode": "token",
+      "token": "${OPENCLAW_GATEWAY_TOKEN}",
+      "allowTailscale": true
+    }
+  }
+}

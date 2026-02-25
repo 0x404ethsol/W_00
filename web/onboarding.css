@@ -1,0 +1,204 @@
+@import url("https://fonts.googleapis.com/css2?family=Oxanium:wght@500;700&family=Rajdhani:wght@500;600;700&display=swap");
+
+:root {
+  --bg-0: #08101b;
+  --bg-1: #12233a;
+  --bg-2: #1c385a;
+  --ink: #eaf5ff;
+  --ink-soft: #9ab0c6;
+  --frame: #80b4ec;
+  --accent: #f4bf79;
+  --ok: #72ecb1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: "Rajdhani", "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at 18% 16%, rgba(80, 120, 170, 0.45), rgba(10, 18, 29, 0) 42%),
+    linear-gradient(160deg, var(--bg-0), var(--bg-1) 52%, #0a1524 100%);
+}
+
+.onboarding-shell {
+  width: min(980px, 94vw);
+  margin: 0 auto;
+  padding: 28px 0 48px;
+  display: grid;
+  gap: 14px;
+}
+
+.topbar,
+.controls,
+.progress-card,
+.step-list,
+.actions {
+  border: 1px solid rgba(128, 180, 236, 0.55);
+  background: linear-gradient(180deg, rgba(26, 43, 67, 0.86), rgba(10, 18, 30, 0.94));
+  box-shadow: inset 0 0 0 1px rgba(17, 31, 48, 0.85);
+}
+
+.topbar {
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.kicker {
+  margin: 0;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #9ac6f6;
+}
+
+.topbar h1 {
+  margin: 6px 0 0;
+  font-family: "Oxanium", sans-serif;
+  text-transform: uppercase;
+}
+
+.subtitle {
+  margin: 6px 0 0;
+  color: var(--ink-soft);
+}
+
+.links {
+  display: flex;
+  align-items: start;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.links a {
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid rgba(136, 181, 230, 0.6);
+  color: #e8f4ff;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.controls {
+  padding: 12px;
+  display: flex;
+  gap: 10px;
+  align-items: end;
+}
+
+label {
+  display: grid;
+  gap: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #a4bfd7;
+}
+
+input {
+  min-height: 44px;
+  background: rgba(5, 10, 17, 0.8);
+  border: 1px solid rgba(120, 164, 212, 0.65);
+  color: #ebf6ff;
+  padding: 0 10px;
+}
+
+button {
+  min-height: 44px;
+  border: 1px solid rgba(244, 191, 121, 0.72);
+  background: linear-gradient(180deg, #b87a38, #8a5324);
+  color: #fff4e4;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-family: "Oxanium", sans-serif;
+  cursor: pointer;
+}
+
+.progress-card {
+  padding: 12px;
+}
+
+.progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.progress-head h2 {
+  margin: 0;
+  font-family: "Oxanium", sans-serif;
+  text-transform: uppercase;
+}
+
+.progress-head p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.progress-bar {
+  margin-top: 8px;
+  height: 12px;
+  border: 1px solid rgba(128, 180, 236, 0.5);
+  background: rgba(6, 12, 20, 0.8);
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #63d9a6, #94f2ca);
+  transition: width 160ms ease;
+}
+
+.step-list {
+  margin: 0;
+  padding: 10px 14px 10px 32px;
+}
+
+.step-list li {
+  margin: 8px 0;
+  padding: 8px;
+  border: 1px solid rgba(129, 177, 229, 0.35);
+  background: rgba(12, 22, 36, 0.7);
+}
+
+.step-list li.done {
+  border-color: rgba(114, 236, 177, 0.56);
+}
+
+.step-list li.current {
+  border-color: rgba(244, 191, 121, 0.7);
+}
+
+.actions {
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+#action-note {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 760px) {
+  .topbar,
+  .controls,
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .progress-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

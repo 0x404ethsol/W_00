@@ -1,0 +1,47 @@
+# Copy to /Users/0x404/Documents/Woo/ops/opencrabs/keys.toml
+# Then run: chmod 600 /Users/0x404/Documents/Woo/ops/opencrabs/keys.toml
+# NEVER commit the real file.
+
+[providers.anthropic]
+api_key = ""
+
+[providers.openai]
+api_key = ""
+
+[providers.openrouter]
+api_key = ""
+
+[providers.minimax]
+api_key = ""
+
+[providers.custom]
+api_key = ""
+
+[providers.stt.groq]
+api_key = ""
+
+[providers.tts.openai]
+api_key = ""
+
+[channels.telegram]
+token = ""
+
+[channels.discord]
+token = ""
+
+[channels.slack]
+token = ""
+app_token = ""
+
+[channels.whatsapp]
+token = ""
+
+[providers.web_search.exa]
+api_key = ""
+
+[providers.web_search.brave]
+api_key = ""
+
+# Optional local reference; Woo runtime reads the key from file path in policy.
+[providers.web_search.google_tier1]
+api_key = ""

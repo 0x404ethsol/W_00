@@ -1,0 +1,203 @@
+{
+  "mapId": "cobalt_fjord",
+  "name": "Cobalt Fjord",
+  "description": "Wide macro field with objective triangles and late-game armor routes. Original clean-room homage pacing.",
+  "width": 1360,
+  "height": 820,
+  "size": "large",
+  "terrainLayers": [
+    "base",
+    "water",
+    "obstacles",
+    "resource",
+    "objective"
+  ],
+  "passabilityGrid": {
+    "cellSize": 10
+  },
+  "terrainTheme": {
+    "id": "winter",
+    "baseGradient": [
+      "#7c8a99",
+      "#5d6a7a",
+      "#3f4b5a"
+    ],
+    "gridColor": "rgba(215, 235, 255, 0.16)",
+    "obstacleGradient": [
+      "#607080",
+      "#3f4f5f"
+    ],
+    "waterColor": "rgba(92, 144, 177, 0.38)",
+    "waterEdge": "rgba(192, 226, 245, 0.34)",
+    "decalColor": "rgba(21, 29, 37, 0.2)"
+  },
+  "waterBodies": [
+    {
+      "x": 163,
+      "y": 369,
+      "w": 1033,
+      "h": 98,
+      "rotation": -0.03
+    }
+  ],
+  "scrubPatches": [
+    {
+      "x": 272,
+      "y": 164,
+      "rx": 84,
+      "ry": 50
+    },
+    {
+      "x": 1088,
+      "y": 639,
+      "rx": 98,
+      "ry": 58
+    },
+    {
+      "x": 680,
+      "y": 410,
+      "rx": 190,
+      "ry": 120
+    }
+  ],
+  "obstacles": [
+    {
+      "x": 409,
+      "y": 132,
+      "w": 157,
+      "h": 105
+    },
+    {
+      "x": 600,
+      "y": 141,
+      "w": 140,
+      "h": 119
+    },
+    {
+      "x": 814,
+      "y": 126,
+      "w": 122,
+      "h": 121
+    },
+    {
+      "x": 427,
+      "y": 442,
+      "w": 101,
+      "h": 129
+    },
+    {
+      "x": 618,
+      "y": 401,
+      "w": 173,
+      "h": 79
+    },
+    {
+      "x": 802,
+      "y": 441,
+      "w": 125,
+      "h": 142
+    }
+  ],
+  "resourceNodes": [
+    {
+      "id": "res_a_safe_top",
+      "x": 180,
+      "y": 196,
+      "amount": 4400,
+      "radius": 24
+    },
+    {
+      "id": "res_a_safe_bot",
+      "x": 210,
+      "y": 623,
+      "amount": 4400,
+      "radius": 24
+    },
+    {
+      "id": "res_b_safe_top",
+      "x": 1180,
+      "y": 196,
+      "amount": 4400,
+      "radius": 24
+    },
+    {
+      "id": "res_b_safe_bot",
+      "x": 1150,
+      "y": 623,
+      "amount": 4400,
+      "radius": 24
+    },
+    {
+      "id": "res_mid_top",
+      "x": 680,
+      "y": 196,
+      "amount": 3600,
+      "radius": 24
+    },
+    {
+      "id": "res_mid_bot",
+      "x": 680,
+      "y": 623,
+      "amount": 3600,
+      "radius": 24
+    }
+  ],
+  "objectiveNodes": [
+    {
+      "id": "obj_top",
+      "x": 680,
+      "y": 114,
+      "radius": 46
+    },
+    {
+      "id": "obj_mid",
+      "x": 680,
+      "y": 410,
+      "radius": 60
+    },
+    {
+      "id": "obj_bot",
+      "x": 680,
+      "y": 705,
+      "radius": 46
+    }
+  ],
+  "spawnProfiles": {
+    "3v3": {
+      "teamA": [
+        {
+          "slot": 0,
+          "x": 124,
+          "y": 205
+        },
+        {
+          "slot": 1,
+          "x": 124,
+          "y": 410
+        },
+        {
+          "slot": 2,
+          "x": 124,
+          "y": 615
+        }
+      ],
+      "teamB": [
+        {
+          "slot": 0,
+          "x": 1236,
+          "y": 205
+        },
+        {
+          "slot": 1,
+          "x": 1236,
+          "y": 410
+        },
+        {
+          "slot": 2,
+          "x": 1236,
+          "y": 615
+        }
+      ]
+    }
+  }
+}

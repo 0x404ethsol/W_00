@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Frontline Command Hub</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="scan-grid" aria-hidden="true"></div>
+
+    <main class="home-shell">
+      <section class="battle-panel" aria-label="Main theater preview">
+        <div class="battlefield-noise" aria-hidden="true"></div>
+
+        <div class="title-lockup">
+          <p class="title-top">ORIGINAL RTS PROTOTYPE</p>
+          <h2>Frontline Command Hub</h2>
+        </div>
+
+        <nav class="mode-stack" aria-label="Match selection">
+          <button class="mode-card" data-mode="1v1" type="button">DUEL PROTOCOL</button>
+          <button class="mode-card active" data-mode="2v2" type="button">STRIKE PROTOCOL</button>
+          <button class="mode-card" data-mode="3v3" type="button">WAR PROTOCOL</button>
+          <a class="mode-card launch-card" href="/game.html">SKIRMISH FIELD</a>
+        </nav>
+
+        <div class="crest-row" aria-hidden="true">
+          <span class="crest crest-a"></span>
+          <span class="crest crest-b"></span>
+          <span class="crest crest-c"></span>
+          <span class="crest crest-d"></span>
+          <span class="crest crest-e"></span>
+        </div>
+      </section>
+
+      <aside class="auth-panel">
+        <header class="auth-header">
+          <span class="sigil">FC</span>
+          <p class="region">NA (EN) <span>OPS GRID</span></p>
+        </header>
+
+        <div class="auth-copy">
+          <p class="kicker">LIVE OPERATIONS</p>
+          <h1>Queue + Balance Console</h1>
+          <p class="subtitle">Assemble teams, validate systems, then launch the live battlefield.</p>
+        </div>
+
+        <form id="queue-form" class="queue-form">
+          <label>
+            Pilot ID
+            <input name="playerId" value="p1" required />
+          </label>
+          <label>
+            Region
+            <input name="region" value="us-east" required />
+          </label>
+          <label>
+            Match Core
+            <select name="mode">
+              <option value="1v1">1v1 Duel Core</option>
+              <option value="2v2" selected>2v2 Strike Core</option>
+              <option value="3v3">3v3 War Core</option>
+            </select>
+          </label>
+          <label>
+            Map Size
+            <select name="mapSizePreference">
+              <option value="any" selected>Any Size</option>
+              <option value="small">Small</option>
+              <option value="medium">Medium</option>
+              <option value="large">Large</option>
+            </select>
+          </label>
+          <label>
+            Doctrine Role
+            <select name="roleIntent">
+              <option value="macro_anchor">Macro Anchor</option>
+              <option value="harass">Harass</option>
+              <option value="air_control">Air Control</option>
+              <option value="support">Support</option>
+              <option value="flex" selected>Flex</option>
+            </select>
+          </label>
+          <button type="submit" class="primary-action">Queue Pilot</button>
+        </form>
+
+        <section class="ops-actions">
+          <button id="assemble-btn" type="button">Assemble Team</button>
+          <button id="queue-health-btn" type="button">Queue Health</button>
+          <button id="verify-replay-btn" type="button">Replay Check</button>
+          <button id="score-btn" type="button">Execution Score</button>
+        </section>
+
+        <a class="launch-link" href="/game.html">Launch Frontline Crucible</a>
+        <a class="launch-link secondary-link" href="/onboarding.html">Open Commander Trials</a>
+        <a class="launch-link secondary-link" href="/landing/">View Marketing Landing</a>
+
+        <section class="output-panel">
+          <h2>System Feed</h2>
+          <pre id="output">Ready.</pre>
+        </section>
+      </aside>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

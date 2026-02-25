@@ -1,0 +1,103 @@
+version: 1
+balance_window: alpha_phase_next
+targets:
+  match_length_minutes:
+    small: [12, 18]
+    medium: [18, 24]
+    large: [24, 32]
+  first_meaningful_conflict_minute: [3.5, 5.0]
+  duel_winrate_envelope: [45, 55]
+  minimum_counter_window_sec: 1.0
+
+power_rules:
+  shared:
+    passive:
+      castable: false
+    activeA:
+      default_cooldown_sec: 38
+      default_energy_cost: 35
+      target_mode: point
+      expected_role: tempo_or_buff
+    activeB:
+      default_cooldown_sec: 62
+      default_energy_cost: 55
+      target_mode: area
+      expected_role: denial_or_strike
+      minimum_telegraph_sec: 1.2
+
+matrix:
+  bulwark_marshal:
+    passive: reinforced_logistics
+    activeA: aegis_overdrive
+    activeB: siege_beacon
+    favored_map_contexts: [small_choke, medium_center_fort]
+    weak_map_contexts: [large_open_split, air_lane_ring]
+  sky_bastion:
+    passive: flight_corridor
+    activeA: intercept_grid
+    activeB: skyhammer_strike
+    favored_map_contexts: [medium_open_air, large_split_river]
+    weak_map_contexts: [small_tight_choke, dense_urban_block]
+  ghost_artillery:
+    passive: signal_fade
+    activeA: ghost_mark
+    activeB: shadow_volley
+    favored_map_contexts: [medium_long_sightline, large_ridge_control]
+    weak_map_contexts: [small_close_quarters, fast_air_flank]
+
+  sand_wraith:
+    passive: dustcloak_mobility
+    activeA: mirage_decoy
+    activeB: ambush_circuit
+    favored_map_contexts: [small_flank_heavy, medium_dust_opening]
+    weak_map_contexts: [large_long_range, fortified_midline]
+  raptor_queen:
+    passive: raid_momentum
+    activeA: raptor_dive
+    activeB: burn_route
+    favored_map_contexts: [medium_air_corridor, large_outer_ring]
+    weak_map_contexts: [small_anti_air_stack, tight_choke]
+  scrap_khan:
+    passive: salvage_dividend
+    activeA: scrap_rush
+    activeB: jury_rig_overclock
+    favored_map_contexts: [small_tempo, medium_resource_spread]
+    weak_map_contexts: [large_long_travel, high_siege_plateau]
+
+  prism_matriarch:
+    passive: beam_coherence
+    activeA: prism_lock
+    activeB: lattice_surge
+    favored_map_contexts: [medium_lane_bridge, large_sightline]
+    weak_map_contexts: [small_swarm_route, high_cover_close]
+  molten_fist:
+    passive: thermal_pressure
+    activeA: magma_shell
+    activeB: furnace_quake
+    favored_map_contexts: [small_structure_race, medium_choke_siege]
+    weak_map_contexts: [large_multi_front, fast_air_harass]
+  drone_savant:
+    passive: drone_mesh
+    activeA: swarm_dispatch
+    activeB: recovery_net
+    favored_map_contexts: [medium_macro_split, large_objective_web]
+    weak_map_contexts: [small_all_in_lane, early_burst_duel]
+
+  aegis_spear:
+    passive: range_discipline
+    activeA: lance_focus
+    activeB: overwatch_barrage
+    favored_map_contexts: [medium_long_lane, large_defensive_arc]
+    weak_map_contexts: [small_wraparound, dense_cover]
+  whiteout_wing:
+    passive: whiteout_evasion
+    activeA: ecm_cloud
+    activeB: polar_intercept
+    favored_map_contexts: [large_air_ring, medium_split_bridge]
+    weak_map_contexts: [small_tight_core, anti_air_corridor]
+  black_signal:
+    passive: spectral_interference
+    activeA: blackout_pulse
+    activeB: cloak_break
+    favored_map_contexts: [medium_info_war, large_flank_fog]
+    weak_map_contexts: [small_direct_brawl, hard_detection_grid]

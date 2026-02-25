@@ -1,0 +1,175 @@
+{
+  "mapId": "iron_valley_deadlock",
+  "name": "Iron Valley Deadlock",
+  "description": "Heavy choke control and split-resource decisions tuned for macro duels. Original clean-room homage pacing.",
+  "width": 1200,
+  "height": 720,
+  "size": "small",
+  "terrainLayers": [
+    "base",
+    "water",
+    "obstacles",
+    "resource",
+    "objective"
+  ],
+  "passabilityGrid": {
+    "cellSize": 10
+  },
+  "terrainTheme": {
+    "id": "steppe",
+    "baseGradient": [
+      "#66714c",
+      "#4f5a3b",
+      "#384228"
+    ],
+    "gridColor": "rgba(197, 216, 172, 0.13)",
+    "obstacleGradient": [
+      "#50593f",
+      "#353c2a"
+    ],
+    "waterColor": "rgba(70, 129, 144, 0.32)",
+    "waterEdge": "rgba(176, 221, 227, 0.24)",
+    "decalColor": "rgba(24, 31, 17, 0.22)"
+  },
+  "waterBodies": [],
+  "scrubPatches": [
+    {
+      "x": 240,
+      "y": 144,
+      "rx": 84,
+      "ry": 50
+    },
+    {
+      "x": 960,
+      "y": 561,
+      "rx": 98,
+      "ry": 58
+    },
+    {
+      "x": 600,
+      "y": 360,
+      "rx": 190,
+      "ry": 120
+    }
+  ],
+  "obstacles": [
+    {
+      "x": 369,
+      "y": 128,
+      "w": 173,
+      "h": 142
+    },
+    {
+      "x": 535,
+      "y": 88,
+      "w": 156,
+      "h": 109
+    },
+    {
+      "x": 699,
+      "y": 113,
+      "w": 88,
+      "h": 109
+    },
+    {
+      "x": 367,
+      "y": 374,
+      "w": 137,
+      "h": 135
+    },
+    {
+      "x": 518,
+      "y": 385,
+      "w": 122,
+      "h": 78
+    },
+    {
+      "x": 707,
+      "y": 372,
+      "w": 163,
+      "h": 127
+    }
+  ],
+  "resourceNodes": [
+    {
+      "id": "res_a_safe_top",
+      "x": 180,
+      "y": 172,
+      "amount": 4400,
+      "radius": 24
+    },
+    {
+      "id": "res_a_safe_bot",
+      "x": 210,
+      "y": 547,
+      "amount": 4400,
+      "radius": 24
+    },
+    {
+      "id": "res_b_safe_top",
+      "x": 1020,
+      "y": 172,
+      "amount": 4400,
+      "radius": 24
+    },
+    {
+      "id": "res_b_safe_bot",
+      "x": 990,
+      "y": 547,
+      "amount": 4400,
+      "radius": 24
+    },
+    {
+      "id": "res_mid_top",
+      "x": 600,
+      "y": 172,
+      "amount": 3600,
+      "radius": 24
+    },
+    {
+      "id": "res_mid_bot",
+      "x": 600,
+      "y": 547,
+      "amount": 3600,
+      "radius": 24
+    }
+  ],
+  "objectiveNodes": [
+    {
+      "id": "obj_top",
+      "x": 600,
+      "y": 100,
+      "radius": 46
+    },
+    {
+      "id": "obj_mid",
+      "x": 600,
+      "y": 360,
+      "radius": 60
+    },
+    {
+      "id": "obj_bot",
+      "x": 600,
+      "y": 619,
+      "radius": 46
+    }
+  ],
+  "spawnProfiles": {
+    "1v1": {
+      "teamA": [
+        {
+          "slot": 0,
+          "x": 124,
+          "y": 360
+        }
+      ],
+      "teamB": [
+        {
+          "slot": 0,
+          "x": 1076,
+          "y": 360
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+services:
+  rts-pmf-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rts-pmf-api
+    ports:
+      - "8080:8080"
+    environment:
+      RTS_PMF_HOST: "0.0.0.0"
+      RTS_PMF_PORT: "8080"
+      RTS_PMF_WEB_ROOT: "/app/web"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/v1/health').read()"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+      start_period: 5s

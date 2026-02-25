@@ -1,0 +1,215 @@
+{
+  "mapId": "red_rock_frontier",
+  "name": "Red Rock Frontier",
+  "description": "A desert battlefield tuned for old-school opening pressure and center control pivots.",
+  "width": 1200,
+  "height": 720,
+  "terrainLayers": [
+    "base",
+    "water",
+    "obstacles",
+    "resource",
+    "objective"
+  ],
+  "passabilityGrid": {
+    "cellSize": 10
+  },
+  "terrainTheme": {
+    "id": "desert_redrock",
+    "baseGradient": [
+      "#8c7457",
+      "#6d583f",
+      "#4f3c2c"
+    ],
+    "gridColor": "rgba(233, 209, 169, 0.14)",
+    "obstacleGradient": [
+      "#5d4d40",
+      "#3f3329"
+    ],
+    "waterColor": "rgba(86, 130, 153, 0.36)",
+    "waterEdge": "rgba(183, 218, 236, 0.28)",
+    "decalColor": "rgba(28, 19, 13, 0.22)"
+  },
+  "waterBodies": [
+    {
+      "x": 120,
+      "y": 658,
+      "w": 980,
+      "h": 62,
+      "rotation": -0.04
+    }
+  ],
+  "scrubPatches": [
+    {
+      "x": 190,
+      "y": 135,
+      "rx": 80,
+      "ry": 48
+    },
+    {
+      "x": 980,
+      "y": 580,
+      "rx": 90,
+      "ry": 54
+    },
+    {
+      "x": 600,
+      "y": 360,
+      "rx": 200,
+      "ry": 130
+    }
+  ],
+  "obstacles": [
+    {
+      "x": 332,
+      "y": 182,
+      "w": 132,
+      "h": 88
+    },
+    {
+      "x": 332,
+      "y": 448,
+      "w": 132,
+      "h": 88
+    },
+    {
+      "x": 500,
+      "y": 92,
+      "w": 200,
+      "h": 130
+    },
+    {
+      "x": 500,
+      "y": 260,
+      "w": 200,
+      "h": 192
+    },
+    {
+      "x": 500,
+      "y": 494,
+      "w": 200,
+      "h": 134
+    },
+    {
+      "x": 736,
+      "y": 182,
+      "w": 132,
+      "h": 88
+    },
+    {
+      "x": 736,
+      "y": 448,
+      "w": 132,
+      "h": 88
+    }
+  ],
+  "resourceNodes": [
+    {
+      "id": "res_a_safe_top",
+      "x": 184,
+      "y": 162,
+      "amount": 4400,
+      "radius": 24
+    },
+    {
+      "id": "res_a_safe_bot",
+      "x": 208,
+      "y": 548,
+      "amount": 4400,
+      "radius": 24
+    },
+    {
+      "id": "res_b_safe_top",
+      "x": 1016,
+      "y": 162,
+      "amount": 4400,
+      "radius": 24
+    },
+    {
+      "id": "res_b_safe_bot",
+      "x": 992,
+      "y": 548,
+      "amount": 4400,
+      "radius": 24
+    },
+    {
+      "id": "res_mid_top",
+      "x": 600,
+      "y": 168,
+      "amount": 3700,
+      "radius": 24
+    },
+    {
+      "id": "res_mid_bot",
+      "x": 600,
+      "y": 548,
+      "amount": 3700,
+      "radius": 24
+    }
+  ],
+  "objectiveNodes": [
+    {
+      "id": "obj_top",
+      "x": 600,
+      "y": 106,
+      "radius": 46
+    },
+    {
+      "id": "obj_mid",
+      "x": 600,
+      "y": 360,
+      "radius": 60
+    },
+    {
+      "id": "obj_bot",
+      "x": 600,
+      "y": 614,
+      "radius": 46
+    }
+  ],
+  "spawnProfiles": {
+    "1v1": {
+      "teamA": [
+        {
+          "slot": 0,
+          "x": 128,
+          "y": 360
+        }
+      ],
+      "teamB": [
+        {
+          "slot": 0,
+          "x": 1072,
+          "y": 360
+        }
+      ]
+    },
+    "2v2": {
+      "teamA": [
+        {
+          "slot": 0,
+          "x": 126,
+          "y": 220
+        },
+        {
+          "slot": 1,
+          "x": 126,
+          "y": 500
+        }
+      ],
+      "teamB": [
+        {
+          "slot": 0,
+          "x": 1074,
+          "y": 220
+        },
+        {
+          "slot": 1,
+          "x": 1074,
+          "y": 500
+        }
+      ]
+    }
+  },
+  "size": "small"
+}

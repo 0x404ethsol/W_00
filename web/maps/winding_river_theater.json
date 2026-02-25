@@ -1,0 +1,276 @@
+{
+  "mapId": "winding_river_theater",
+  "name": "Winding River Theater",
+  "description": "A wider team map with river chokes, side raids, and heavy objective rotation.",
+  "width": 1200,
+  "height": 720,
+  "terrainLayers": [
+    "base",
+    "water",
+    "obstacles",
+    "resource",
+    "objective"
+  ],
+  "passabilityGrid": {
+    "cellSize": 10
+  },
+  "terrainTheme": {
+    "id": "river_valley",
+    "baseGradient": [
+      "#5f7a58",
+      "#486248",
+      "#324635"
+    ],
+    "gridColor": "rgba(195, 226, 198, 0.12)",
+    "obstacleGradient": [
+      "#556056",
+      "#364037"
+    ],
+    "waterColor": "rgba(74, 129, 166, 0.46)",
+    "waterEdge": "rgba(194, 229, 250, 0.32)",
+    "decalColor": "rgba(18, 30, 21, 0.18)"
+  },
+  "waterBodies": [
+    {
+      "x": 546,
+      "y": 0,
+      "w": 110,
+      "h": 190,
+      "rotation": 0.01
+    },
+    {
+      "x": 546,
+      "y": 210,
+      "w": 110,
+      "h": 184,
+      "rotation": -0.01
+    },
+    {
+      "x": 546,
+      "y": 430,
+      "w": 110,
+      "h": 290,
+      "rotation": 0.015
+    }
+  ],
+  "scrubPatches": [
+    {
+      "x": 210,
+      "y": 210,
+      "rx": 120,
+      "ry": 80
+    },
+    {
+      "x": 980,
+      "y": 500,
+      "rx": 124,
+      "ry": 86
+    },
+    {
+      "x": 600,
+      "y": 360,
+      "rx": 150,
+      "ry": 120
+    }
+  ],
+  "obstacles": [
+    {
+      "x": 550,
+      "y": 0,
+      "w": 100,
+      "h": 142
+    },
+    {
+      "x": 550,
+      "y": 210,
+      "w": 100,
+      "h": 170
+    },
+    {
+      "x": 550,
+      "y": 450,
+      "w": 100,
+      "h": 270
+    },
+    {
+      "x": 374,
+      "y": 248,
+      "w": 112,
+      "h": 162
+    },
+    {
+      "x": 374,
+      "y": 444,
+      "w": 112,
+      "h": 148
+    },
+    {
+      "x": 714,
+      "y": 128,
+      "w": 112,
+      "h": 148
+    },
+    {
+      "x": 714,
+      "y": 310,
+      "w": 112,
+      "h": 162
+    }
+  ],
+  "resourceNodes": [
+    {
+      "id": "res_a_top",
+      "x": 188,
+      "y": 132,
+      "amount": 4200,
+      "radius": 24
+    },
+    {
+      "id": "res_a_mid",
+      "x": 214,
+      "y": 356,
+      "amount": 3900,
+      "radius": 23
+    },
+    {
+      "id": "res_a_bot",
+      "x": 188,
+      "y": 584,
+      "amount": 4200,
+      "radius": 24
+    },
+    {
+      "id": "res_b_top",
+      "x": 1012,
+      "y": 132,
+      "amount": 4200,
+      "radius": 24
+    },
+    {
+      "id": "res_b_mid",
+      "x": 986,
+      "y": 356,
+      "amount": 3900,
+      "radius": 23
+    },
+    {
+      "id": "res_b_bot",
+      "x": 1012,
+      "y": 584,
+      "amount": 4200,
+      "radius": 24
+    },
+    {
+      "id": "res_center_top",
+      "x": 600,
+      "y": 192,
+      "amount": 3500,
+      "radius": 24
+    },
+    {
+      "id": "res_center_mid",
+      "x": 600,
+      "y": 360,
+      "amount": 3200,
+      "radius": 24
+    },
+    {
+      "id": "res_center_bot",
+      "x": 600,
+      "y": 528,
+      "amount": 3500,
+      "radius": 24
+    }
+  ],
+  "objectiveNodes": [
+    {
+      "id": "obj_top",
+      "x": 600,
+      "y": 108,
+      "radius": 44
+    },
+    {
+      "id": "obj_mid_high",
+      "x": 600,
+      "y": 282,
+      "radius": 50
+    },
+    {
+      "id": "obj_mid_low",
+      "x": 600,
+      "y": 438,
+      "radius": 50
+    },
+    {
+      "id": "obj_bot",
+      "x": 600,
+      "y": 612,
+      "radius": 44
+    }
+  ],
+  "spawnProfiles": {
+    "2v2": {
+      "teamA": [
+        {
+          "slot": 0,
+          "x": 124,
+          "y": 220
+        },
+        {
+          "slot": 1,
+          "x": 124,
+          "y": 500
+        }
+      ],
+      "teamB": [
+        {
+          "slot": 0,
+          "x": 1076,
+          "y": 220
+        },
+        {
+          "slot": 1,
+          "x": 1076,
+          "y": 500
+        }
+      ]
+    },
+    "3v3": {
+      "teamA": [
+        {
+          "slot": 0,
+          "x": 124,
+          "y": 150
+        },
+        {
+          "slot": 1,
+          "x": 124,
+          "y": 360
+        },
+        {
+          "slot": 2,
+          "x": 124,
+          "y": 570
+        }
+      ],
+      "teamB": [
+        {
+          "slot": 0,
+          "x": 1076,
+          "y": 150
+        },
+        {
+          "slot": 1,
+          "x": 1076,
+          "y": 360
+        },
+        {
+          "slot": 2,
+          "x": 1076,
+          "y": 570
+        }
+      ]
+    }
+  },
+  "size": "small"
+}

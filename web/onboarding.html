@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Commander Trials | Onboarding</title>
+    <link rel="stylesheet" href="/onboarding.css" />
+  </head>
+  <body>
+    <main class="onboarding-shell">
+      <header class="topbar">
+        <div>
+          <p class="kicker">CLIENT + SKILL PATH</p>
+          <h1>Commander Trials</h1>
+          <p class="subtitle">Progress through core RTS mastery modules before live ladder escalation.</p>
+        </div>
+        <nav class="links">
+          <a href="/landing/">Landing</a>
+          <a href="/game.html">Skirmish</a>
+          <a href="/">Console</a>
+        </nav>
+      </header>
+
+      <section class="controls">
+        <label>
+          Player ID
+          <input id="player-id" value="pilot_alpha" />
+        </label>
+        <button id="load-track" type="button">Load Track</button>
+      </section>
+
+      <section class="progress-card">
+        <div class="progress-head">
+          <h2>Track Status</h2>
+          <p id="track-summary">Awaiting data...</p>
+        </div>
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Step Sequence</h2>
+        <ol id="step-list" class="step-list"></ol>
+      </section>
+
+      <section class="actions">
+        <button id="complete-current" type="button">Complete Current Step</button>
+        <p id="action-note">Complete steps to unlock replay coaching and ranked prep modules.</p>
+      </section>
+    </main>
+
+    <script type="module" src="/onboarding.js"></script>
+  </body>
+</html>

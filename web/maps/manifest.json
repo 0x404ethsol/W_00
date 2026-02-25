@@ -1,0 +1,350 @@
+{
+  "version": 2,
+  "maps": [
+    {
+      "mapId": "red_rock_frontier",
+      "name": "Red Rock Frontier",
+      "summary": "Classic duel geometry with a contested center ridge and two flank channels.",
+      "supportedModes": [
+        "1v1",
+        "2v2"
+      ],
+      "recommendedMode": "1v1",
+      "tags": [
+        "desert",
+        "classic",
+        "chokes"
+      ],
+      "size": "small"
+    },
+    {
+      "mapId": "bitter_winter_pass",
+      "name": "Bitter Winter Pass",
+      "summary": "Snow lanes with three frozen crossings and high objective pressure.",
+      "supportedModes": [
+        "1v1",
+        "2v2",
+        "3v3"
+      ],
+      "recommendedMode": "2v2",
+      "tags": [
+        "snow",
+        "mixed",
+        "crossings"
+      ],
+      "size": "small"
+    },
+    {
+      "mapId": "winding_river_theater",
+      "name": "Winding River Theater",
+      "summary": "Team-focused river map with rotating choke battles and side economy raids.",
+      "supportedModes": [
+        "2v2",
+        "3v3"
+      ],
+      "recommendedMode": "3v3",
+      "tags": [
+        "river",
+        "team",
+        "macro"
+      ],
+      "size": "small"
+    },
+    {
+      "mapId": "urban_sprawl_crossroads",
+      "name": "Urban Sprawl Crossroads",
+      "summary": "City block combat with wide roads, vision traps, and central objective races.",
+      "supportedModes": [
+        "1v1",
+        "2v2",
+        "3v3"
+      ],
+      "recommendedMode": "2v2",
+      "tags": [
+        "urban",
+        "multilane",
+        "tempo"
+      ],
+      "size": "small"
+    },
+    {
+      "mapId": "dune_breaker_duel",
+      "name": "Dune Breaker Duel",
+      "summary": "Fast desert lanes with mirrored pressure ramps and center contest pivots.",
+      "supportedModes": [
+        "1v1"
+      ],
+      "recommendedMode": "1v1",
+      "size": "small",
+      "tags": [
+        "desert",
+        "duel",
+        "tempo"
+      ]
+    },
+    {
+      "mapId": "iron_valley_deadlock",
+      "name": "Iron Valley Deadlock",
+      "summary": "Heavy choke control and split-resource decisions tuned for macro duels.",
+      "supportedModes": [
+        "1v1"
+      ],
+      "recommendedMode": "1v1",
+      "size": "small",
+      "tags": [
+        "valley",
+        "macro",
+        "chokes"
+      ]
+    },
+    {
+      "mapId": "basalt_strike_corridor",
+      "name": "Basalt Strike Corridor",
+      "summary": "Narrow engagement routes with high punishment for bad scouting.",
+      "supportedModes": [
+        "1v1"
+      ],
+      "recommendedMode": "1v1",
+      "size": "small",
+      "tags": [
+        "corridor",
+        "duel",
+        "control"
+      ]
+    },
+    {
+      "mapId": "sunstorm_delta",
+      "name": "Sunstorm Delta",
+      "summary": "Cross-lane river pressure with flank routes and contested rich nodes.",
+      "supportedModes": [
+        "1v1",
+        "2v2"
+      ],
+      "recommendedMode": "2v2",
+      "size": "medium",
+      "tags": [
+        "desert",
+        "river",
+        "mixed"
+      ]
+    },
+    {
+      "mapId": "avalanche_crown",
+      "name": "Avalanche Crown",
+      "summary": "Frozen ridge map favoring coordinated team pushes and objective anchors.",
+      "supportedModes": [
+        "2v2"
+      ],
+      "recommendedMode": "2v2",
+      "size": "medium",
+      "tags": [
+        "winter",
+        "team",
+        "ridge"
+      ]
+    },
+    {
+      "mapId": "shattered_airfield",
+      "name": "Shattered Airfield",
+      "summary": "Open team engagements around runway lines and vulnerable side economies.",
+      "supportedModes": [
+        "2v2"
+      ],
+      "recommendedMode": "2v2",
+      "size": "medium",
+      "tags": [
+        "urban",
+        "open",
+        "team"
+      ]
+    },
+    {
+      "mapId": "refinery_basin",
+      "name": "Refinery Basin",
+      "summary": "Resource-rich basin with rotating objective ownership and lane collapses.",
+      "supportedModes": [
+        "2v2",
+        "3v3"
+      ],
+      "recommendedMode": "3v3",
+      "size": "large",
+      "tags": [
+        "industrial",
+        "macro",
+        "team"
+      ]
+    },
+    {
+      "mapId": "blackwater_siege",
+      "name": "Blackwater Siege",
+      "summary": "Large river crossings and backline raid paths for coordinated 3v3 play.",
+      "supportedModes": [
+        "3v3"
+      ],
+      "recommendedMode": "3v3",
+      "size": "large",
+      "tags": [
+        "river",
+        "siege",
+        "team"
+      ]
+    },
+    {
+      "mapId": "cobalt_fjord",
+      "name": "Cobalt Fjord",
+      "summary": "Wide macro field with objective triangles and late-game armor routes.",
+      "supportedModes": [
+        "3v3"
+      ],
+      "recommendedMode": "3v3",
+      "size": "large",
+      "tags": [
+        "fjord",
+        "macro",
+        "team"
+      ]
+    },
+    {
+      "mapId": "frontier_arcology",
+      "name": "Frontier Arcology",
+      "summary": "Urban-ring battlefield with center fortress and side objective races.",
+      "supportedModes": [
+        "2v2",
+        "3v3"
+      ],
+      "recommendedMode": "2v2",
+      "size": "large",
+      "tags": [
+        "urban",
+        "ring",
+        "team"
+      ]
+    },
+    {
+      "mapId": "canyon_trident",
+      "name": "Canyon Trident",
+      "summary": "Three-lane desert warzone with asymmetric pressure opportunities.",
+      "supportedModes": [
+        "1v1",
+        "2v2"
+      ],
+      "recommendedMode": "1v1",
+      "size": "medium",
+      "tags": [
+        "desert",
+        "trident",
+        "flanks"
+      ]
+    },
+    {
+      "mapId": "ember_steppe",
+      "name": "Ember Steppe",
+      "summary": "Open mid-map brawls with spread expansions and split objective timings.",
+      "supportedModes": [
+        "1v1",
+        "3v3"
+      ],
+      "recommendedMode": "1v1",
+      "size": "medium",
+      "tags": [
+        "steppe",
+        "mixed",
+        "tempo"
+      ]
+    },
+    {
+      "mapId": "sable_knife_duel",
+      "name": "Sable Knife Duel",
+      "summary": "Knife-edge small duel map with mirrored punishes and fast center contests.",
+      "supportedModes": [
+        "1v1"
+      ],
+      "recommendedMode": "1v1",
+      "size": "small",
+      "tags": [
+        "desert",
+        "duel",
+        "chokes"
+      ]
+    },
+    {
+      "mapId": "frostwire_reach",
+      "name": "Frostwire Reach",
+      "summary": "Frozen pressure lanes with flankable center and precision timing windows.",
+      "supportedModes": [
+        "1v1",
+        "2v2"
+      ],
+      "recommendedMode": "2v2",
+      "size": "small",
+      "tags": [
+        "winter",
+        "mixed",
+        "tempo"
+      ]
+    },
+    {
+      "mapId": "twin_refinery_line",
+      "name": "Twin Refinery Line",
+      "summary": "Medium industrial team map with mirrored refinery lanes and center control races.",
+      "supportedModes": [
+        "2v2"
+      ],
+      "recommendedMode": "2v2",
+      "size": "medium",
+      "tags": [
+        "industrial",
+        "team",
+        "lanes"
+      ]
+    },
+    {
+      "mapId": "obsidian_trade_route",
+      "name": "Obsidian Trade Route",
+      "summary": "Route-network battlefield for all modes with contested trade hubs and punish flanks.",
+      "supportedModes": [
+        "1v1",
+        "2v2",
+        "3v3"
+      ],
+      "recommendedMode": "2v2",
+      "size": "medium",
+      "tags": [
+        "trade",
+        "multimode",
+        "macro"
+      ]
+    },
+    {
+      "mapId": "helion_broken_crescent",
+      "name": "Helion Broken Crescent",
+      "summary": "Large crescent battlefield with long flanks, split arcs, and team objective swings.",
+      "supportedModes": [
+        "2v2",
+        "3v3"
+      ],
+      "recommendedMode": "3v3",
+      "size": "large",
+      "tags": [
+        "polar",
+        "macro",
+        "team"
+      ]
+    },
+    {
+      "mapId": "vesper_storm_gate",
+      "name": "Vesper Storm Gate",
+      "summary": "Large volcanic warfront tuned for heavy 3v3 clashes and siege gate control.",
+      "supportedModes": [
+        "3v3"
+      ],
+      "recommendedMode": "3v3",
+      "size": "large",
+      "tags": [
+        "volcanic",
+        "siege",
+        "team"
+      ]
+    }
+  ]
+}

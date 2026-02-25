@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Woo AI Bridge",
+  "description": "Chrome Built-in AI bridge for Woo (Prompt, Writer, Rewriter, Proofreader, Summarizer, WebNN-aware).",
+  "version": "0.1.0",
+  "minimum_chrome_version": "138",
+  "permissions": ["storage", "activeTab", "scripting", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "service_worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Woo AI Bridge"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["bridge.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "trial_tokens": []
+}

@@ -1,0 +1,55 @@
+{
+  "mapId": "sable_knife_duel",
+  "name": "Sable Knife Duel",
+  "description": "Tight desert duel map with mirrored knife-edge chokes and fast punish windows.",
+  "width": 1200,
+  "height": 720,
+  "terrainLayers": ["base", "water", "obstacles", "resource", "objective"],
+  "passabilityGrid": { "cellSize": 10 },
+  "terrainTheme": {
+    "id": "sable_knife",
+    "baseGradient": ["#7d674c", "#5f4a33", "#3e2f22"],
+    "gridColor": "rgba(236, 206, 158, 0.12)",
+    "obstacleGradient": ["#5a4634", "#38291d"],
+    "waterColor": "rgba(67, 117, 144, 0.3)",
+    "waterEdge": "rgba(170, 213, 235, 0.25)",
+    "decalColor": "rgba(22, 16, 11, 0.22)"
+  },
+  "waterBodies": [
+    { "x": 210, "y": 646, "w": 770, "h": 54, "rotation": -0.06 }
+  ],
+  "scrubPatches": [
+    { "x": 182, "y": 168, "rx": 72, "ry": 38 },
+    { "x": 1025, "y": 548, "rx": 78, "ry": 42 },
+    { "x": 600, "y": 360, "rx": 212, "ry": 128 }
+  ],
+  "obstacles": [
+    { "x": 328, "y": 180, "w": 132, "h": 86 },
+    { "x": 328, "y": 454, "w": 132, "h": 86 },
+    { "x": 500, "y": 102, "w": 204, "h": 126 },
+    { "x": 500, "y": 266, "w": 204, "h": 190 },
+    { "x": 500, "y": 498, "w": 204, "h": 118 },
+    { "x": 740, "y": 180, "w": 132, "h": 86 },
+    { "x": 740, "y": 454, "w": 132, "h": 86 }
+  ],
+  "resourceNodes": [
+    { "id": "res_a_safe_top", "x": 186, "y": 160, "amount": 4300, "radius": 24 },
+    { "id": "res_a_safe_bot", "x": 206, "y": 548, "amount": 4300, "radius": 24 },
+    { "id": "res_b_safe_top", "x": 1014, "y": 160, "amount": 4300, "radius": 24 },
+    { "id": "res_b_safe_bot", "x": 994, "y": 548, "amount": 4300, "radius": 24 },
+    { "id": "res_mid_top", "x": 600, "y": 170, "amount": 3600, "radius": 24 },
+    { "id": "res_mid_bot", "x": 600, "y": 550, "amount": 3600, "radius": 24 }
+  ],
+  "objectiveNodes": [
+    { "id": "obj_top", "x": 600, "y": 112, "radius": 44 },
+    { "id": "obj_mid", "x": 600, "y": 360, "radius": 60 },
+    { "id": "obj_bot", "x": 600, "y": 608, "radius": 44 }
+  ],
+  "spawnProfiles": {
+    "1v1": {
+      "teamA": [{ "slot": 0, "x": 132, "y": 360 }],
+      "teamB": [{ "slot": 0, "x": 1068, "y": 360 }]
+    }
+  },
+  "size": "small"
+}

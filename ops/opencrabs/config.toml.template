@@ -1,0 +1,72 @@
+# Copy to /Users/0x404/Documents/Woo/ops/opencrabs/config.toml and adjust.
+# Keep channels disabled until allowlists are set.
+# Keep approval policy strict/manual.
+# Default model ladder (SCAA):
+# 1) Owen3 local => qwen3:8b (Ollama)
+# 2) gemini-2.5-flash
+# 3) codex-5.3
+# 4) claude-sonnet-4.6 (planning)
+# 5) claude-opus-4.6 (critical)
+
+[providers.custom]
+enabled = true
+base_url = "http://host.docker.internal:11434/v1/chat/completions"
+models = ["qwen3:8b"]
+default_model = "qwen3:8b"
+
+[providers.openai]
+enabled = false
+default_model = "codex-5.3"
+
+[providers.anthropic]
+enabled = false
+default_model = "claude-sonnet-4.6"
+
+[providers.openrouter]
+enabled = false
+base_url = "https://openrouter.ai/api/v1/chat/completions"
+default_model = "gemini-2.5-flash"
+
+[providers.minimax]
+enabled = false
+base_url = "https://api.minimax.io/v1"
+default_model = "MiniMax-M2.5"
+models = ["MiniMax-M2.5"]
+
+[providers.stt.groq]
+enabled = false
+default_model = "whisper-large-v3-turbo"
+
+[providers.tts.openai]
+enabled = false
+default_model = "gpt-4o-mini-tts"
+voice = "ash"
+model = "gpt-4o-mini-tts"
+
+# Guardrail: keep channels disabled by default.
+[channels.telegram]
+enabled = false
+allowed_users = []
+
+[channels.discord]
+enabled = false
+allowed_channels = []
+allowed_users = []
+
+[channels.slack]
+enabled = false
+allowed_channels = []
+allowed_ids = []
+
+[channels.whatsapp]
+enabled = false
+allowed_phones = []
+
+[providers.web_search.exa]
+enabled = true
+
+[providers.web_search.brave]
+enabled = true
+
+# Google Tier 1 browsing lane is managed in Woo runtime policy via key file path,
+# not inline in this config template.

@@ -1,0 +1,211 @@
+{
+  "mapId": "ember_steppe",
+  "name": "Ember Steppe",
+  "description": "Open mid-map brawls with spread expansions and split objective timings. Original clean-room homage pacing.",
+  "width": 1280,
+  "height": 760,
+  "size": "medium",
+  "terrainLayers": [
+    "base",
+    "water",
+    "obstacles",
+    "resource",
+    "objective"
+  ],
+  "passabilityGrid": {
+    "cellSize": 10
+  },
+  "terrainTheme": {
+    "id": "steppe",
+    "baseGradient": [
+      "#66714c",
+      "#4f5a3b",
+      "#384228"
+    ],
+    "gridColor": "rgba(197, 216, 172, 0.13)",
+    "obstacleGradient": [
+      "#50593f",
+      "#353c2a"
+    ],
+    "waterColor": "rgba(70, 129, 144, 0.32)",
+    "waterEdge": "rgba(176, 221, 227, 0.24)",
+    "decalColor": "rgba(24, 31, 17, 0.22)"
+  },
+  "waterBodies": [],
+  "scrubPatches": [
+    {
+      "x": 256,
+      "y": 152,
+      "rx": 84,
+      "ry": 50
+    },
+    {
+      "x": 1024,
+      "y": 592,
+      "rx": 98,
+      "ry": 58
+    },
+    {
+      "x": 640,
+      "y": 380,
+      "rx": 190,
+      "ry": 120
+    }
+  ],
+  "obstacles": [
+    {
+      "x": 395,
+      "y": 117,
+      "w": 146,
+      "h": 125
+    },
+    {
+      "x": 593,
+      "y": 126,
+      "w": 185,
+      "h": 115
+    },
+    {
+      "x": 770,
+      "y": 89,
+      "w": 164,
+      "h": 69
+    },
+    {
+      "x": 381,
+      "y": 368,
+      "w": 86,
+      "h": 89
+    },
+    {
+      "x": 578,
+      "y": 382,
+      "w": 104,
+      "h": 100
+    },
+    {
+      "x": 748,
+      "y": 412,
+      "w": 117,
+      "h": 96
+    }
+  ],
+  "resourceNodes": [
+    {
+      "id": "res_a_safe_top",
+      "x": 180,
+      "y": 182,
+      "amount": 4400,
+      "radius": 24
+    },
+    {
+      "id": "res_a_safe_bot",
+      "x": 210,
+      "y": 577,
+      "amount": 4400,
+      "radius": 24
+    },
+    {
+      "id": "res_b_safe_top",
+      "x": 1100,
+      "y": 182,
+      "amount": 4400,
+      "radius": 24
+    },
+    {
+      "id": "res_b_safe_bot",
+      "x": 1070,
+      "y": 577,
+      "amount": 4400,
+      "radius": 24
+    },
+    {
+      "id": "res_mid_top",
+      "x": 640,
+      "y": 182,
+      "amount": 3600,
+      "radius": 24
+    },
+    {
+      "id": "res_mid_bot",
+      "x": 640,
+      "y": 577,
+      "amount": 3600,
+      "radius": 24
+    }
+  ],
+  "objectiveNodes": [
+    {
+      "id": "obj_top",
+      "x": 640,
+      "y": 106,
+      "radius": 46
+    },
+    {
+      "id": "obj_mid",
+      "x": 640,
+      "y": 380,
+      "radius": 60
+    },
+    {
+      "id": "obj_bot",
+      "x": 640,
+      "y": 653,
+      "radius": 46
+    }
+  ],
+  "spawnProfiles": {
+    "1v1": {
+      "teamA": [
+        {
+          "slot": 0,
+          "x": 124,
+          "y": 380
+        }
+      ],
+      "teamB": [
+        {
+          "slot": 0,
+          "x": 1156,
+          "y": 380
+        }
+      ]
+    },
+    "3v3": {
+      "teamA": [
+        {
+          "slot": 0,
+          "x": 124,
+          "y": 190
+        },
+        {
+          "slot": 1,
+          "x": 124,
+          "y": 380
+        },
+        {
+          "slot": 2,
+          "x": 124,
+          "y": 570
+        }
+      ],
+      "teamB": [
+        {
+          "slot": 0,
+          "x": 1156,
+          "y": 190
+        },
+        {
+          "slot": 1,
+          "x": 1156,
+          "y": 380
+        },
+        {
+          "slot": 2,
+          "x": 1156,
+          "y": 570
+        }
+      ]
+    }
+  }
+}

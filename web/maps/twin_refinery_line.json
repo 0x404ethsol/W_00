@@ -1,0 +1,60 @@
+{
+  "mapId": "twin_refinery_line",
+  "name": "Twin Refinery Line",
+  "description": "Industrial team battlefield with two mirrored refinery lanes and contested center fuel rails.",
+  "width": 1280,
+  "height": 800,
+  "terrainLayers": ["base", "water", "obstacles", "resource", "objective"],
+  "passabilityGrid": { "cellSize": 10 },
+  "terrainTheme": {
+    "id": "twin_refinery",
+    "baseGradient": ["#55615a", "#404a43", "#2b332f"],
+    "gridColor": "rgba(204, 224, 208, 0.12)",
+    "obstacleGradient": ["#5c5f57", "#393c36"],
+    "waterColor": "rgba(91, 129, 141, 0.3)",
+    "waterEdge": "rgba(188, 214, 220, 0.24)",
+    "decalColor": "rgba(19, 24, 20, 0.2)"
+  },
+  "waterBodies": [
+    { "x": 296, "y": 366, "w": 688, "h": 72, "rotation": 0 }
+  ],
+  "scrubPatches": [
+    { "x": 198, "y": 170, "rx": 84, "ry": 42 },
+    { "x": 1082, "y": 630, "rx": 90, "ry": 48 },
+    { "x": 640, "y": 402, "rx": 230, "ry": 136 }
+  ],
+  "obstacles": [
+    { "x": 360, "y": 136, "w": 144, "h": 94 },
+    { "x": 360, "y": 568, "w": 144, "h": 94 },
+    { "x": 560, "y": 88, "w": 160, "h": 168 },
+    { "x": 560, "y": 544, "w": 160, "h": 168 },
+    { "x": 776, "y": 136, "w": 144, "h": 94 },
+    { "x": 776, "y": 568, "w": 144, "h": 94 }
+  ],
+  "resourceNodes": [
+    { "id": "res_a_lane_1", "x": 244, "y": 230, "amount": 4300, "radius": 24 },
+    { "id": "res_a_lane_2", "x": 260, "y": 570, "amount": 4300, "radius": 24 },
+    { "id": "res_b_lane_1", "x": 1036, "y": 230, "amount": 4300, "radius": 24 },
+    { "id": "res_b_lane_2", "x": 1020, "y": 570, "amount": 4300, "radius": 24 },
+    { "id": "res_mid_n", "x": 640, "y": 214, "amount": 3600, "radius": 24 },
+    { "id": "res_mid_s", "x": 640, "y": 586, "amount": 3600, "radius": 24 }
+  ],
+  "objectiveNodes": [
+    { "id": "obj_n", "x": 640, "y": 134, "radius": 48 },
+    { "id": "obj_c", "x": 640, "y": 400, "radius": 64 },
+    { "id": "obj_s", "x": 640, "y": 666, "radius": 48 }
+  ],
+  "spawnProfiles": {
+    "2v2": {
+      "teamA": [
+        { "slot": 0, "x": 158, "y": 244 },
+        { "slot": 1, "x": 158, "y": 556 }
+      ],
+      "teamB": [
+        { "slot": 0, "x": 1122, "y": 244 },
+        { "slot": 1, "x": 1122, "y": 556 }
+      ]
+    }
+  },
+  "size": "medium"
+}

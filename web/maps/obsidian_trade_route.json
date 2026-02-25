@@ -1,0 +1,77 @@
+{
+  "mapId": "obsidian_trade_route",
+  "name": "Obsidian Trade Route",
+  "description": "Multi-mode route network with rotating trade hubs and punishable side lanes.",
+  "width": 1280,
+  "height": 800,
+  "terrainLayers": ["base", "water", "obstacles", "resource", "objective"],
+  "passabilityGrid": { "cellSize": 10 },
+  "terrainTheme": {
+    "id": "obsidian_trade",
+    "baseGradient": ["#4e4a54", "#393545", "#252130"],
+    "gridColor": "rgba(212, 205, 241, 0.12)",
+    "obstacleGradient": ["#605768", "#3a3344"],
+    "waterColor": "rgba(92, 110, 150, 0.28)",
+    "waterEdge": "rgba(197, 210, 244, 0.24)",
+    "decalColor": "rgba(20, 16, 28, 0.22)"
+  },
+  "waterBodies": [
+    { "x": 216, "y": 728, "w": 860, "h": 52, "rotation": -0.02 }
+  ],
+  "scrubPatches": [
+    { "x": 170, "y": 178, "rx": 84, "ry": 40 },
+    { "x": 1120, "y": 606, "rx": 92, "ry": 48 },
+    { "x": 640, "y": 398, "rx": 224, "ry": 132 }
+  ],
+  "obstacles": [
+    { "x": 312, "y": 162, "w": 156, "h": 92 },
+    { "x": 312, "y": 542, "w": 156, "h": 92 },
+    { "x": 548, "y": 112, "w": 184, "h": 134 },
+    { "x": 548, "y": 278, "w": 184, "h": 244 },
+    { "x": 548, "y": 554, "w": 184, "h": 134 },
+    { "x": 812, "y": 162, "w": 156, "h": 92 },
+    { "x": 812, "y": 542, "w": 156, "h": 92 }
+  ],
+  "resourceNodes": [
+    { "id": "res_a_top", "x": 230, "y": 214, "amount": 4300, "radius": 24 },
+    { "id": "res_a_bot", "x": 246, "y": 586, "amount": 4300, "radius": 24 },
+    { "id": "res_b_top", "x": 1050, "y": 214, "amount": 4300, "radius": 24 },
+    { "id": "res_b_bot", "x": 1034, "y": 586, "amount": 4300, "radius": 24 },
+    { "id": "res_mid_top", "x": 640, "y": 198, "amount": 3600, "radius": 24 },
+    { "id": "res_mid_bot", "x": 640, "y": 602, "amount": 3600, "radius": 24 }
+  ],
+  "objectiveNodes": [
+    { "id": "obj_top", "x": 640, "y": 130, "radius": 48 },
+    { "id": "obj_mid", "x": 640, "y": 400, "radius": 64 },
+    { "id": "obj_bot", "x": 640, "y": 670, "radius": 48 }
+  ],
+  "spawnProfiles": {
+    "1v1": {
+      "teamA": [{ "slot": 0, "x": 156, "y": 400 }],
+      "teamB": [{ "slot": 0, "x": 1124, "y": 400 }]
+    },
+    "2v2": {
+      "teamA": [
+        { "slot": 0, "x": 156, "y": 246 },
+        { "slot": 1, "x": 156, "y": 554 }
+      ],
+      "teamB": [
+        { "slot": 0, "x": 1124, "y": 246 },
+        { "slot": 1, "x": 1124, "y": 554 }
+      ]
+    },
+    "3v3": {
+      "teamA": [
+        { "slot": 0, "x": 156, "y": 186 },
+        { "slot": 1, "x": 156, "y": 400 },
+        { "slot": 2, "x": 156, "y": 614 }
+      ],
+      "teamB": [
+        { "slot": 0, "x": 1124, "y": 186 },
+        { "slot": 1, "x": 1124, "y": 400 },
+        { "slot": 2, "x": 1124, "y": 614 }
+      ]
+    }
+  },
+  "size": "medium"
+}

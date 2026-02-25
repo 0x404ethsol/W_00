@@ -1,0 +1,221 @@
+{
+  "mapId": "frontier_arcology",
+  "name": "Frontier Arcology",
+  "description": "Urban-ring battlefield with center fortress and side objective races. Original clean-room homage pacing.",
+  "width": 1320,
+  "height": 800,
+  "size": "large",
+  "terrainLayers": [
+    "base",
+    "water",
+    "obstacles",
+    "resource",
+    "objective"
+  ],
+  "passabilityGrid": {
+    "cellSize": 10
+  },
+  "terrainTheme": {
+    "id": "urban",
+    "baseGradient": [
+      "#4c5663",
+      "#3d4654",
+      "#2c333f"
+    ],
+    "gridColor": "rgba(190, 204, 225, 0.15)",
+    "obstacleGradient": [
+      "#5a616c",
+      "#363d47"
+    ],
+    "waterColor": "rgba(78, 121, 148, 0.32)",
+    "waterEdge": "rgba(180, 211, 231, 0.24)",
+    "decalColor": "rgba(13, 17, 24, 0.24)"
+  },
+  "waterBodies": [],
+  "scrubPatches": [
+    {
+      "x": 264,
+      "y": 160,
+      "rx": 84,
+      "ry": 50
+    },
+    {
+      "x": 1056,
+      "y": 624,
+      "rx": 98,
+      "ry": 58
+    },
+    {
+      "x": 660,
+      "y": 400,
+      "rx": 190,
+      "ry": 120
+    }
+  ],
+  "obstacles": [
+    {
+      "x": 402,
+      "y": 144,
+      "w": 138,
+      "h": 110
+    },
+    {
+      "x": 603,
+      "y": 96,
+      "w": 99,
+      "h": 134
+    },
+    {
+      "x": 779,
+      "y": 102,
+      "w": 147,
+      "h": 68
+    },
+    {
+      "x": 384,
+      "y": 390,
+      "w": 190,
+      "h": 138
+    },
+    {
+      "x": 591,
+      "y": 412,
+      "w": 104,
+      "h": 98
+    },
+    {
+      "x": 788,
+      "y": 405,
+      "w": 146,
+      "h": 80
+    }
+  ],
+  "resourceNodes": [
+    {
+      "id": "res_a_safe_top",
+      "x": 180,
+      "y": 192,
+      "amount": 4400,
+      "radius": 24
+    },
+    {
+      "id": "res_a_safe_bot",
+      "x": 210,
+      "y": 608,
+      "amount": 4400,
+      "radius": 24
+    },
+    {
+      "id": "res_b_safe_top",
+      "x": 1140,
+      "y": 192,
+      "amount": 4400,
+      "radius": 24
+    },
+    {
+      "id": "res_b_safe_bot",
+      "x": 1110,
+      "y": 608,
+      "amount": 4400,
+      "radius": 24
+    },
+    {
+      "id": "res_mid_top",
+      "x": 660,
+      "y": 192,
+      "amount": 3600,
+      "radius": 24
+    },
+    {
+      "id": "res_mid_bot",
+      "x": 660,
+      "y": 608,
+      "amount": 3600,
+      "radius": 24
+    }
+  ],
+  "objectiveNodes": [
+    {
+      "id": "obj_top",
+      "x": 660,
+      "y": 112,
+      "radius": 46
+    },
+    {
+      "id": "obj_mid",
+      "x": 660,
+      "y": 400,
+      "radius": 60
+    },
+    {
+      "id": "obj_bot",
+      "x": 660,
+      "y": 688,
+      "radius": 46
+    }
+  ],
+  "spawnProfiles": {
+    "2v2": {
+      "teamA": [
+        {
+          "slot": 0,
+          "x": 124,
+          "y": 267
+        },
+        {
+          "slot": 1,
+          "x": 124,
+          "y": 533
+        }
+      ],
+      "teamB": [
+        {
+          "slot": 0,
+          "x": 1196,
+          "y": 267
+        },
+        {
+          "slot": 1,
+          "x": 1196,
+          "y": 533
+        }
+      ]
+    },
+    "3v3": {
+      "teamA": [
+        {
+          "slot": 0,
+          "x": 124,
+          "y": 200
+        },
+        {
+          "slot": 1,
+          "x": 124,
+          "y": 400
+        },
+        {
+          "slot": 2,
+          "x": 124,
+          "y": 600
+        }
+      ],
+      "teamB": [
+        {
+          "slot": 0,
+          "x": 1196,
+          "y": 200
+        },
+        {
+          "slot": 1,
+          "x": 1196,
+          "y": 400
+        },
+        {
+          "slot": 2,
+          "x": 1196,
+          "y": 600
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "mapId": "avalanche_crown",
+  "name": "Avalanche Crown",
+  "description": "Frozen ridge map favoring coordinated team pushes and objective anchors. Original clean-room homage pacing.",
+  "width": 1280,
+  "height": 760,
+  "size": "medium",
+  "terrainLayers": [
+    "base",
+    "water",
+    "obstacles",
+    "resource",
+    "objective"
+  ],
+  "passabilityGrid": {
+    "cellSize": 10
+  },
+  "terrainTheme": {
+    "id": "winter",
+    "baseGradient": [
+      "#7c8a99",
+      "#5d6a7a",
+      "#3f4b5a"
+    ],
+    "gridColor": "rgba(215, 235, 255, 0.16)",
+    "obstacleGradient": [
+      "#607080",
+      "#3f4f5f"
+    ],
+    "waterColor": "rgba(92, 144, 177, 0.38)",
+    "waterEdge": "rgba(192, 226, 245, 0.34)",
+    "decalColor": "rgba(21, 29, 37, 0.2)"
+  },
+  "waterBodies": [],
+  "scrubPatches": [
+    {
+      "x": 256,
+      "y": 152,
+      "rx": 84,
+      "ry": 50
+    },
+    {
+      "x": 1024,
+      "y": 592,
+      "rx": 98,
+      "ry": 58
+    },
+    {
+      "x": 640,
+      "y": 380,
+      "rx": 190,
+      "ry": 120
+    }
+  ],
+  "obstacles": [
+    {
+      "x": 373,
+      "y": 126,
+      "w": 94,
+      "h": 88
+    },
+    {
+      "x": 583,
+      "y": 122,
+      "w": 173,
+      "h": 116
+    },
+    {
+      "x": 770,
+      "y": 101,
+      "w": 145,
+      "h": 107
+    },
+    {
+      "x": 372,
+      "y": 368,
+      "w": 190,
+      "h": 78
+    },
+    {
+      "x": 597,
+      "y": 378,
+      "w": 190,
+      "h": 132
+    },
+    {
+      "x": 784,
+      "y": 423,
+      "w": 87,
+      "h": 86
+    }
+  ],
+  "resourceNodes": [
+    {
+      "id": "res_a_safe_top",
+      "x": 180,
+      "y": 182,
+      "amount": 4400,
+      "radius": 24
+    },
+    {
+      "id": "res_a_safe_bot",
+      "x": 210,
+      "y": 577,
+      "amount": 4400,
+      "radius": 24
+    },
+    {
+      "id": "res_b_safe_top",
+      "x": 1100,
+      "y": 182,
+      "amount": 4400,
+      "radius": 24
+    },
+    {
+      "id": "res_b_safe_bot",
+      "x": 1070,
+      "y": 577,
+      "amount": 4400,
+      "radius": 24
+    },
+    {
+      "id": "res_mid_top",
+      "x": 640,
+      "y": 182,
+      "amount": 3600,
+      "radius": 24
+    },
+    {
+      "id": "res_mid_bot",
+      "x": 640,
+      "y": 577,
+      "amount": 3600,
+      "radius": 24
+    }
+  ],
+  "objectiveNodes": [
+    {
+      "id": "obj_top",
+      "x": 640,
+      "y": 106,
+      "radius": 46
+    },
+    {
+      "id": "obj_mid",
+      "x": 640,
+      "y": 380,
+      "radius": 60
+    },
+    {
+      "id": "obj_bot",
+      "x": 640,
+      "y": 653,
+      "radius": 46
+    }
+  ],
+  "spawnProfiles": {
+    "2v2": {
+      "teamA": [
+        {
+          "slot": 0,
+          "x": 124,
+          "y": 253
+        },
+        {
+          "slot": 1,
+          "x": 124,
+          "y": 507
+        }
+      ],
+      "teamB": [
+        {
+          "slot": 0,
+          "x": 1156,
+          "y": 253
+        },
+        {
+          "slot": 1,
+          "x": 1156,
+          "y": 507
+        }
+      ]
+    }
+  }
+}

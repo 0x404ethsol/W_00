@@ -1,0 +1,73 @@
+{
+  "mapId": "helion_broken_crescent",
+  "name": "Helion Broken Crescent",
+  "description": "Large polar crescent with split logistics arcs, long flanks, and objective pressure spikes.",
+  "width": 1400,
+  "height": 820,
+  "terrainLayers": ["base", "water", "obstacles", "resource", "objective"],
+  "passabilityGrid": { "cellSize": 10 },
+  "terrainTheme": {
+    "id": "helion_crescent",
+    "baseGradient": ["#65748b", "#49596f", "#2f3d50"],
+    "gridColor": "rgba(209, 231, 255, 0.13)",
+    "obstacleGradient": ["#5f6d82", "#39455a"],
+    "waterColor": "rgba(113, 158, 192, 0.32)",
+    "waterEdge": "rgba(214, 240, 255, 0.28)",
+    "decalColor": "rgba(16, 24, 36, 0.2)"
+  },
+  "waterBodies": [
+    { "x": 286, "y": 344, "w": 828, "h": 120, "rotation": 0.01 }
+  ],
+  "scrubPatches": [
+    { "x": 198, "y": 196, "rx": 92, "ry": 46 },
+    { "x": 1216, "y": 626, "rx": 96, "ry": 52 },
+    { "x": 700, "y": 410, "rx": 258, "ry": 148 }
+  ],
+  "obstacles": [
+    { "x": 368, "y": 164, "w": 150, "h": 96 },
+    { "x": 368, "y": 562, "w": 150, "h": 96 },
+    { "x": 610, "y": 92, "w": 184, "h": 148 },
+    { "x": 610, "y": 286, "w": 184, "h": 248 },
+    { "x": 610, "y": 582, "w": 184, "h": 148 },
+    { "x": 882, "y": 164, "w": 150, "h": 96 },
+    { "x": 882, "y": 562, "w": 150, "h": 96 }
+  ],
+  "resourceNodes": [
+    { "id": "res_a_safe_n", "x": 262, "y": 226, "amount": 4500, "radius": 24 },
+    { "id": "res_a_safe_s", "x": 278, "y": 594, "amount": 4500, "radius": 24 },
+    { "id": "res_b_safe_n", "x": 1138, "y": 226, "amount": 4500, "radius": 24 },
+    { "id": "res_b_safe_s", "x": 1122, "y": 594, "amount": 4500, "radius": 24 },
+    { "id": "res_mid_n", "x": 700, "y": 206, "amount": 3800, "radius": 24 },
+    { "id": "res_mid_s", "x": 700, "y": 614, "amount": 3800, "radius": 24 }
+  ],
+  "objectiveNodes": [
+    { "id": "obj_n", "x": 700, "y": 132, "radius": 50 },
+    { "id": "obj_c", "x": 700, "y": 410, "radius": 66 },
+    { "id": "obj_s", "x": 700, "y": 688, "radius": 50 }
+  ],
+  "spawnProfiles": {
+    "2v2": {
+      "teamA": [
+        { "slot": 0, "x": 176, "y": 252 },
+        { "slot": 1, "x": 176, "y": 568 }
+      ],
+      "teamB": [
+        { "slot": 0, "x": 1224, "y": 252 },
+        { "slot": 1, "x": 1224, "y": 568 }
+      ]
+    },
+    "3v3": {
+      "teamA": [
+        { "slot": 0, "x": 176, "y": 194 },
+        { "slot": 1, "x": 176, "y": 410 },
+        { "slot": 2, "x": 176, "y": 626 }
+      ],
+      "teamB": [
+        { "slot": 0, "x": 1224, "y": 194 },
+        { "slot": 1, "x": 1224, "y": 410 },
+        { "slot": 2, "x": 1224, "y": 626 }
+      ]
+    }
+  },
+  "size": "large"
+}

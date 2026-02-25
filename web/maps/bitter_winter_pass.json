@@ -1,0 +1,271 @@
+{
+  "mapId": "bitter_winter_pass",
+  "name": "Bitter Winter Pass",
+  "description": "Frozen lanes and narrow crossings that reward scouting, split pushes, and flank timing.",
+  "width": 1200,
+  "height": 720,
+  "terrainLayers": [
+    "base",
+    "water",
+    "obstacles",
+    "resource",
+    "objective"
+  ],
+  "passabilityGrid": {
+    "cellSize": 10
+  },
+  "terrainTheme": {
+    "id": "winter_frost",
+    "baseGradient": [
+      "#8ca0ac",
+      "#6f808b",
+      "#4f5f69"
+    ],
+    "gridColor": "rgba(221, 237, 255, 0.12)",
+    "obstacleGradient": [
+      "#67727a",
+      "#3f4a52"
+    ],
+    "waterColor": "rgba(92, 138, 172, 0.42)",
+    "waterEdge": "rgba(209, 238, 255, 0.34)",
+    "decalColor": "rgba(20, 32, 42, 0.18)"
+  },
+  "waterBodies": [
+    {
+      "x": 80,
+      "y": 300,
+      "w": 1040,
+      "h": 120,
+      "rotation": -0.02
+    }
+  ],
+  "scrubPatches": [
+    {
+      "x": 232,
+      "y": 140,
+      "rx": 110,
+      "ry": 66
+    },
+    {
+      "x": 968,
+      "y": 580,
+      "rx": 110,
+      "ry": 66
+    },
+    {
+      "x": 600,
+      "y": 360,
+      "rx": 220,
+      "ry": 120
+    }
+  ],
+  "obstacles": [
+    {
+      "x": 0,
+      "y": 320,
+      "w": 134,
+      "h": 82
+    },
+    {
+      "x": 262,
+      "y": 320,
+      "w": 236,
+      "h": 82
+    },
+    {
+      "x": 702,
+      "y": 320,
+      "w": 236,
+      "h": 82
+    },
+    {
+      "x": 1066,
+      "y": 320,
+      "w": 134,
+      "h": 82
+    },
+    {
+      "x": 472,
+      "y": 0,
+      "w": 256,
+      "h": 140
+    },
+    {
+      "x": 430,
+      "y": 248,
+      "w": 136,
+      "h": 224
+    },
+    {
+      "x": 634,
+      "y": 248,
+      "w": 136,
+      "h": 224
+    },
+    {
+      "x": 472,
+      "y": 580,
+      "w": 256,
+      "h": 140
+    }
+  ],
+  "resourceNodes": [
+    {
+      "id": "res_a_safe_top",
+      "x": 194,
+      "y": 154,
+      "amount": 4200,
+      "radius": 24
+    },
+    {
+      "id": "res_a_safe_mid",
+      "x": 212,
+      "y": 360,
+      "amount": 3800,
+      "radius": 23
+    },
+    {
+      "id": "res_a_safe_bot",
+      "x": 194,
+      "y": 570,
+      "amount": 4200,
+      "radius": 24
+    },
+    {
+      "id": "res_b_safe_top",
+      "x": 1006,
+      "y": 154,
+      "amount": 4200,
+      "radius": 24
+    },
+    {
+      "id": "res_b_safe_mid",
+      "x": 988,
+      "y": 360,
+      "amount": 3800,
+      "radius": 23
+    },
+    {
+      "id": "res_b_safe_bot",
+      "x": 1006,
+      "y": 570,
+      "amount": 4200,
+      "radius": 24
+    },
+    {
+      "id": "res_mid_top",
+      "x": 600,
+      "y": 176,
+      "amount": 3600,
+      "radius": 24
+    },
+    {
+      "id": "res_mid_bot",
+      "x": 600,
+      "y": 544,
+      "amount": 3600,
+      "radius": 24
+    }
+  ],
+  "objectiveNodes": [
+    {
+      "id": "obj_top",
+      "x": 600,
+      "y": 114,
+      "radius": 46
+    },
+    {
+      "id": "obj_mid",
+      "x": 600,
+      "y": 360,
+      "radius": 62
+    },
+    {
+      "id": "obj_bot",
+      "x": 600,
+      "y": 606,
+      "radius": 46
+    }
+  ],
+  "spawnProfiles": {
+    "1v1": {
+      "teamA": [
+        {
+          "slot": 0,
+          "x": 130,
+          "y": 360
+        }
+      ],
+      "teamB": [
+        {
+          "slot": 0,
+          "x": 1070,
+          "y": 360
+        }
+      ]
+    },
+    "2v2": {
+      "teamA": [
+        {
+          "slot": 0,
+          "x": 128,
+          "y": 220
+        },
+        {
+          "slot": 1,
+          "x": 128,
+          "y": 500
+        }
+      ],
+      "teamB": [
+        {
+          "slot": 0,
+          "x": 1072,
+          "y": 220
+        },
+        {
+          "slot": 1,
+          "x": 1072,
+          "y": 500
+        }
+      ]
+    },
+    "3v3": {
+      "teamA": [
+        {
+          "slot": 0,
+          "x": 128,
+          "y": 156
+        },
+        {
+          "slot": 1,
+          "x": 128,
+          "y": 360
+        },
+        {
+          "slot": 2,
+          "x": 128,
+          "y": 564
+        }
+      ],
+      "teamB": [
+        {
+          "slot": 0,
+          "x": 1072,
+          "y": 156
+        },
+        {
+          "slot": 1,
+          "x": 1072,
+          "y": 360
+        },
+        {
+          "slot": 2,
+          "x": 1072,
+          "y": 564
+        }
+      ]
+    }
+  },
+  "size": "small"
+}

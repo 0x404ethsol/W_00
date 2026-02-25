@@ -1,0 +1,1047 @@
+{
+  "generatedAt": "2026-02-17T00:22:28.199985+00:00",
+  "sourceRoots": {
+    "patchRoot": "/private/tmp/zh_refs/GeneralsGamePatch/Patch104pZH/GameFilesOriginalZH",
+    "codeRoot": "/private/tmp/zh_refs/GeneralsGameCode/GeneralsMD/Code/GameEngine"
+  },
+  "mapOverrides": {
+    "mapCount": 46,
+    "entries": [
+      {
+        "map": "BarrenBadlands",
+        "TransparentWaterMinOpacity": 0.6,
+        "TransparentWaterDepth": 2
+      },
+      {
+        "map": "Bitter Winter",
+        "TransparentWaterMinOpacity": 0.6,
+        "TransparentWaterDepth": 2,
+        "SnowEnabled": "yes ; enable/disable snow on the map."
+      },
+      {
+        "map": "Eastern Everglades",
+        "SnowEnabled": "yes             ;enable/disable snow on the map."
+      },
+      {
+        "map": "FloodedPlains",
+        "SnowEnabled": "yes             ;enable/disable snow on the map.",
+        "TransparentWaterMinOpacity": 0.75,
+        "TransparentWaterDepth": 2.7
+      },
+      {
+        "map": "GC_AirGeneral"
+      },
+      {
+        "map": "GC_ChemGeneral",
+        "TransparentWaterMinOpacity": 0.8,
+        "TransparentWaterDepth": 2
+      },
+      {
+        "map": "GC_ChinaBoss",
+        "SnowEnabled": "yes ; enable/disable snow on the map."
+      },
+      {
+        "map": "GC_LaserGeneral",
+        "SnowEnabled": "yes             ;enable/disable snow on the map."
+      },
+      {
+        "map": "GC_NukeGeneral"
+      },
+      {
+        "map": "GC_Stealth"
+      },
+      {
+        "map": "Hovercraft"
+      },
+      {
+        "map": "Iron Dragon",
+        "TransparentWaterMinOpacity": 0.7,
+        "TransparentWaterDepth": 2
+      },
+      {
+        "map": "Lights Out",
+        "SnowEnabled": "yes ; enable/disable snow on the map."
+      },
+      {
+        "map": "MD_CHI01",
+        "TransparentWaterMinOpacity": 0.5,
+        "TransparentWaterDepth": 0.3
+      },
+      {
+        "map": "MD_CHI02"
+      },
+      {
+        "map": "MD_CHI03",
+        "TransparentWaterMinOpacity": 0.95,
+        "TransparentWaterDepth": 2.7
+      },
+      {
+        "map": "MD_CHI05",
+        "TransparentWaterMinOpacity": 0.8,
+        "TransparentWaterDepth": 3,
+        "SnowEnabled": "yes ; enable/disable snow on the map."
+      },
+      {
+        "map": "MD_CHI05_END",
+        "TransparentWaterMinOpacity": 0.8,
+        "TransparentWaterDepth": 3
+      },
+      {
+        "map": "MD_GLA01"
+      },
+      {
+        "map": "MD_GLA02"
+      },
+      {
+        "map": "MD_GLA02_CINE"
+      },
+      {
+        "map": "MD_GLA03",
+        "TransparentWaterMinOpacity": 0.95,
+        "TransparentWaterDepth": 2.7
+      },
+      {
+        "map": "MD_GLA03_CINE",
+        "TransparentWaterMinOpacity": 0.95,
+        "TransparentWaterDepth": 2.7
+      },
+      {
+        "map": "MD_GLA03_END",
+        "TransparentWaterMinOpacity": 0.95,
+        "TransparentWaterDepth": 2.7
+      },
+      {
+        "map": "MD_GLA04"
+      },
+      {
+        "map": "MD_GLA04_INTRO"
+      },
+      {
+        "map": "MD_GLA04_Sound"
+      },
+      {
+        "map": "MD_GLA05",
+        "TransparentWaterMinOpacity": 0.9,
+        "TransparentWaterDepth": 1.8
+      },
+      {
+        "map": "MD_USA01"
+      },
+      {
+        "map": "MD_USA01_CINE"
+      },
+      {
+        "map": "MD_USA02",
+        "TransparentWaterMinOpacity": 0.75,
+        "TransparentWaterDepth": 2.7
+      },
+      {
+        "map": "MD_USA03",
+        "SnowEnabled": "yes ; enable/disable snow on the map."
+      },
+      {
+        "map": "MD_USA03_CINE"
+      },
+      {
+        "map": "MD_USA03_END",
+        "SnowEnabled": "yes ; enable/disable snow on the map."
+      },
+      {
+        "map": "MD_USA03_END1",
+        "SnowEnabled": "yes ; enable/disable snow on the map."
+      },
+      {
+        "map": "MD_USA03_Intro"
+      },
+      {
+        "map": "MD_USA04",
+        "TransparentWaterMinOpacity": 1,
+        "TransparentWaterDepth": 3
+      },
+      {
+        "map": "MD_USA04_CINE",
+        "TransparentWaterMinOpacity": 1,
+        "TransparentWaterDepth": 3
+      },
+      {
+        "map": "MD_USA05",
+        "TransparentWaterMinOpacity": 0.8,
+        "TransparentWaterDepth": 2
+      },
+      {
+        "map": "Mountain Guns",
+        "TransparentWaterMinOpacity": 0.7,
+        "TransparentWaterDepth": 3
+      },
+      {
+        "map": "Red Rock",
+        "TransparentWaterMinOpacity": 0.7,
+        "TransparentWaterDepth": 2
+      },
+      {
+        "map": "Rocky Rampage",
+        "SnowEnabled": "yes             ;enable/disable snow on the map."
+      },
+      {
+        "map": "ShellMapMD"
+      },
+      {
+        "map": "USA05_EndsConflict_INTRO_N",
+        "TransparentWaterMinOpacity": 1,
+        "TransparentWaterDepth": 3
+      },
+      {
+        "map": "Victory Valley",
+        "TransparentWaterMinOpacity": 0.9,
+        "TransparentWaterDepth": 3
+      },
+      {
+        "map": "Winding River",
+        "SnowEnabled": "yes             ;enable/disable snow on the map."
+      }
+    ],
+    "snowEnabledMaps": 12,
+    "waterOverrideMaps": 21
+  },
+  "controlBarSchemes": {
+    "America8x6": {
+      "ScreenCreationRes": {
+        "x": 800,
+        "y": 600
+      },
+      "CommandBarBorderColor": {
+        "r": 0,
+        "g": 21,
+        "b": 126,
+        "a": 255
+      },
+      "BuildUpClockColor": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 160
+      },
+      "ButtonBorderBuildColor": {
+        "r": 67,
+        "g": 108,
+        "b": 190,
+        "a": 255
+      },
+      "ButtonBorderActionColor": {
+        "r": 1,
+        "g": 175,
+        "b": 2,
+        "a": 255
+      },
+      "ButtonBorderUpgradeColor": {
+        "r": 208,
+        "g": 108,
+        "b": 0,
+        "a": 255
+      },
+      "ButtonBorderSystemColor": {
+        "r": 207,
+        "g": 195,
+        "b": 2,
+        "a": 255
+      },
+      "MinMaxUL": {
+        "x": 646,
+        "y": 432
+      },
+      "MinMaxLR": {
+        "x": 718,
+        "y": 463
+      },
+      "GeneralUL": {
+        "x": 719,
+        "y": 432
+      },
+      "GeneralLR": {
+        "x": 799,
+        "y": 463
+      },
+      "UAttackUL": {
+        "x": 140,
+        "y": 412
+      },
+      "UAttackLR": {
+        "x": 175,
+        "y": 430
+      },
+      "OptionsUL": {
+        "x": 184,
+        "y": 490
+      },
+      "OptionsLR": {
+        "x": 220,
+        "y": 514
+      },
+      "WorkerUL": {
+        "x": 184,
+        "y": 516
+      },
+      "WorkerLR": {
+        "x": 220,
+        "y": 540
+      },
+      "ChatUL": {
+        "x": 184,
+        "y": 568
+      },
+      "ChatLR": {
+        "x": 220,
+        "y": 592
+      },
+      "BeaconUL": {
+        "x": 184,
+        "y": 545
+      },
+      "BeaconLR": {
+        "x": 220,
+        "y": 566
+      },
+      "PowerBarUL": {
+        "x": 260,
+        "y": 470
+      },
+      "PowerBarLR": {
+        "x": 538,
+        "y": 476
+      },
+      "MoneyUL": {
+        "x": 360,
+        "y": 438
+      },
+      "MoneyLR": {
+        "x": 439,
+        "y": 457
+      }
+    },
+    "GLA8x6": {
+      "ScreenCreationRes": {
+        "x": 800,
+        "y": 600
+      },
+      "BuildUpClockColor": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 160
+      },
+      "ButtonBorderBuildColor": {
+        "r": 67,
+        "g": 108,
+        "b": 190,
+        "a": 255
+      },
+      "ButtonBorderActionColor": {
+        "r": 1,
+        "g": 175,
+        "b": 2,
+        "a": 255
+      },
+      "ButtonBorderUpgradeColor": {
+        "r": 208,
+        "g": 108,
+        "b": 0,
+        "a": 255
+      },
+      "ButtonBorderSystemColor": {
+        "r": 207,
+        "g": 195,
+        "b": 2,
+        "a": 255
+      },
+      "CommandBarBorderColor": {
+        "r": 124,
+        "g": 62,
+        "b": 0,
+        "a": 255
+      },
+      "MinMaxUL": {
+        "x": 639,
+        "y": 433
+      },
+      "MinMaxLR": {
+        "x": 698,
+        "y": 459
+      },
+      "GeneralUL": {
+        "x": 722,
+        "y": 429
+      },
+      "GeneralLR": {
+        "x": 787,
+        "y": 458
+      },
+      "UAttackUL": {
+        "x": 184,
+        "y": 426
+      },
+      "UAttackLR": {
+        "x": 206,
+        "y": 450
+      },
+      "OptionsUL": {
+        "x": 184,
+        "y": 490
+      },
+      "OptionsLR": {
+        "x": 220,
+        "y": 514
+      },
+      "WorkerUL": {
+        "x": 184,
+        "y": 516
+      },
+      "WorkerLR": {
+        "x": 220,
+        "y": 540
+      },
+      "ChatUL": {
+        "x": 184,
+        "y": 568
+      },
+      "ChatLR": {
+        "x": 220,
+        "y": 592
+      },
+      "BeaconUL": {
+        "x": 184,
+        "y": 545
+      },
+      "BeaconLR": {
+        "x": 220,
+        "y": 566
+      },
+      "PowerBarUL": {
+        "x": 259,
+        "y": 470
+      },
+      "PowerBarLR": {
+        "x": 537,
+        "y": 476
+      },
+      "MoneyUL": {
+        "x": 360,
+        "y": 443
+      },
+      "MoneyLR": {
+        "x": 439,
+        "y": 462
+      }
+    },
+    "China8x6": {
+      "ScreenCreationRes": {
+        "x": 800,
+        "y": 600
+      },
+      "CommandBarBorderColor": {
+        "r": 90,
+        "g": 125,
+        "b": 2,
+        "a": 255
+      },
+      "BuildUpClockColor": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 160
+      },
+      "ButtonBorderBuildColor": {
+        "r": 67,
+        "g": 108,
+        "b": 190,
+        "a": 255
+      },
+      "ButtonBorderActionColor": {
+        "r": 1,
+        "g": 175,
+        "b": 2,
+        "a": 255
+      },
+      "ButtonBorderUpgradeColor": {
+        "r": 208,
+        "g": 108,
+        "b": 0,
+        "a": 255
+      },
+      "ButtonBorderSystemColor": {
+        "r": 207,
+        "g": 195,
+        "b": 2,
+        "a": 255
+      },
+      "MinMaxUL": {
+        "x": 640,
+        "y": 433
+      },
+      "MinMaxLR": {
+        "x": 687,
+        "y": 464
+      },
+      "GeneralUL": {
+        "x": 712,
+        "y": 433
+      },
+      "GeneralLR": {
+        "x": 770,
+        "y": 464
+      },
+      "UAttackUL": {
+        "x": 97,
+        "y": 420
+      },
+      "UAttackLR": {
+        "x": 132,
+        "y": 437
+      },
+      "OptionsUL": {
+        "x": 184,
+        "y": 490
+      },
+      "OptionsLR": {
+        "x": 220,
+        "y": 514
+      },
+      "WorkerUL": {
+        "x": 184,
+        "y": 516
+      },
+      "WorkerLR": {
+        "x": 220,
+        "y": 540
+      },
+      "ChatUL": {
+        "x": 184,
+        "y": 568
+      },
+      "ChatLR": {
+        "x": 220,
+        "y": 592
+      },
+      "BeaconUL": {
+        "x": 184,
+        "y": 545
+      },
+      "BeaconLR": {
+        "x": 220,
+        "y": 566
+      },
+      "PowerBarUL": {
+        "x": 260,
+        "y": 469
+      },
+      "PowerBarLR": {
+        "x": 538,
+        "y": 475
+      },
+      "MoneyUL": {
+        "x": 360,
+        "y": 437
+      },
+      "MoneyLR": {
+        "x": 439,
+        "y": 456
+      }
+    }
+  },
+  "commandMap": {
+    "totalCommands": 94,
+    "teamShortcuts": [
+      {
+        "id": "CREATE_TEAM0",
+        "Key": "KEY_0",
+        "Modifiers": "CTRL",
+        "UseableIn": "GAME",
+        "Category": "TEAM"
+      },
+      {
+        "id": "CREATE_TEAM1",
+        "Key": "KEY_1",
+        "Modifiers": "CTRL",
+        "UseableIn": "GAME",
+        "Category": "TEAM"
+      },
+      {
+        "id": "CREATE_TEAM2",
+        "Key": "KEY_2",
+        "Modifiers": "CTRL",
+        "UseableIn": "GAME",
+        "Category": "TEAM"
+      },
+      {
+        "id": "CREATE_TEAM3",
+        "Key": "KEY_3",
+        "Modifiers": "CTRL",
+        "UseableIn": "GAME",
+        "Category": "TEAM"
+      },
+      {
+        "id": "CREATE_TEAM4",
+        "Key": "KEY_4",
+        "Modifiers": "CTRL",
+        "UseableIn": "GAME",
+        "Category": "TEAM"
+      },
+      {
+        "id": "CREATE_TEAM5",
+        "Key": "KEY_5",
+        "Modifiers": "CTRL",
+        "UseableIn": "GAME",
+        "Category": "TEAM"
+      },
+      {
+        "id": "CREATE_TEAM6",
+        "Key": "KEY_6",
+        "Modifiers": "CTRL",
+        "UseableIn": "GAME",
+        "Category": "TEAM"
+      },
+      {
+        "id": "CREATE_TEAM7",
+        "Key": "KEY_7",
+        "Modifiers": "CTRL",
+        "UseableIn": "GAME",
+        "Category": "TEAM"
+      },
+      {
+        "id": "CREATE_TEAM8",
+        "Key": "KEY_8",
+        "Modifiers": "CTRL",
+        "UseableIn": "GAME",
+        "Category": "TEAM"
+      },
+      {
+        "id": "CREATE_TEAM9",
+        "Key": "KEY_9",
+        "Modifiers": "CTRL",
+        "UseableIn": "GAME",
+        "Category": "TEAM"
+      },
+      {
+        "id": "SELECT_TEAM0",
+        "Key": "KEY_0",
+        "Modifiers": "NONE",
+        "UseableIn": "GAME",
+        "Category": "TEAM"
+      },
+      {
+        "id": "SELECT_TEAM1",
+        "Key": "KEY_1",
+        "Modifiers": "NONE",
+        "UseableIn": "GAME",
+        "Category": "TEAM"
+      },
+      {
+        "id": "SELECT_TEAM2",
+        "Key": "KEY_2",
+        "Modifiers": "NONE",
+        "UseableIn": "GAME",
+        "Category": "TEAM"
+      },
+      {
+        "id": "SELECT_TEAM3",
+        "Key": "KEY_3",
+        "Modifiers": "NONE",
+        "UseableIn": "GAME",
+        "Category": "TEAM"
+      },
+      {
+        "id": "SELECT_TEAM4",
+        "Key": "KEY_4",
+        "Modifiers": "NONE",
+        "UseableIn": "GAME",
+        "Category": "TEAM"
+      },
+      {
+        "id": "SELECT_TEAM5",
+        "Key": "KEY_5",
+        "Modifiers": "NONE",
+        "UseableIn": "GAME",
+        "Category": "TEAM"
+      },
+      {
+        "id": "SELECT_TEAM6",
+        "Key": "KEY_6",
+        "Modifiers": "NONE",
+        "UseableIn": "GAME",
+        "Category": "TEAM"
+      },
+      {
+        "id": "SELECT_TEAM7",
+        "Key": "KEY_7",
+        "Modifiers": "NONE",
+        "UseableIn": "GAME",
+        "Category": "TEAM"
+      },
+      {
+        "id": "SELECT_TEAM8",
+        "Key": "KEY_8",
+        "Modifiers": "NONE",
+        "UseableIn": "GAME",
+        "Category": "TEAM"
+      },
+      {
+        "id": "SELECT_TEAM9",
+        "Key": "KEY_9",
+        "Modifiers": "NONE",
+        "UseableIn": "GAME",
+        "Category": "TEAM"
+      },
+      {
+        "id": "ADD_TEAM0",
+        "Key": "KEY_0",
+        "Modifiers": "SHIFT",
+        "UseableIn": "GAME",
+        "Category": "TEAM"
+      },
+      {
+        "id": "ADD_TEAM1",
+        "Key": "KEY_1",
+        "Modifiers": "SHIFT",
+        "UseableIn": "GAME",
+        "Category": "TEAM"
+      },
+      {
+        "id": "ADD_TEAM2",
+        "Key": "KEY_2",
+        "Modifiers": "SHIFT",
+        "UseableIn": "GAME",
+        "Category": "TEAM"
+      },
+      {
+        "id": "ADD_TEAM3",
+        "Key": "KEY_3",
+        "Modifiers": "SHIFT",
+        "UseableIn": "GAME",
+        "Category": "TEAM"
+      },
+      {
+        "id": "ADD_TEAM4",
+        "Key": "KEY_4",
+        "Modifiers": "SHIFT",
+        "UseableIn": "GAME",
+        "Category": "TEAM"
+      },
+      {
+        "id": "ADD_TEAM5",
+        "Key": "KEY_5",
+        "Modifiers": "SHIFT",
+        "UseableIn": "GAME",
+        "Category": "TEAM"
+      },
+      {
+        "id": "ADD_TEAM6",
+        "Key": "KEY_6",
+        "Modifiers": "SHIFT",
+        "UseableIn": "GAME",
+        "Category": "TEAM"
+      },
+      {
+        "id": "ADD_TEAM7",
+        "Key": "KEY_7",
+        "Modifiers": "SHIFT",
+        "UseableIn": "GAME",
+        "Category": "TEAM"
+      },
+      {
+        "id": "ADD_TEAM8",
+        "Key": "KEY_8",
+        "Modifiers": "SHIFT",
+        "UseableIn": "GAME",
+        "Category": "TEAM"
+      },
+      {
+        "id": "ADD_TEAM9",
+        "Key": "KEY_9",
+        "Modifiers": "SHIFT",
+        "UseableIn": "GAME",
+        "Category": "TEAM"
+      }
+    ],
+    "tacticalShortcuts": [
+      {
+        "id": "SELECT_PREV_WORKER",
+        "Key": "KEY_DOWN",
+        "Modifiers": "CTRL",
+        "UseableIn": "GAME",
+        "Category": "SELECTION"
+      },
+      {
+        "id": "SELECT_NEXT_WORKER",
+        "Key": "KEY_UP",
+        "Modifiers": "CTRL",
+        "UseableIn": "GAME",
+        "Category": "SELECTION"
+      },
+      {
+        "id": "SCATTER",
+        "Key": "KEY_X",
+        "Modifiers": "NONE",
+        "UseableIn": "GAME",
+        "Category": "CONTROL"
+      },
+      {
+        "id": "STOP",
+        "Key": "KEY_S",
+        "Modifiers": "NONE",
+        "UseableIn": "GAME",
+        "Category": "CONTROL"
+      },
+      {
+        "id": "BEGIN_FORCEATTACK",
+        "Key": "KEY_NONE",
+        "Modifiers": "CTRL",
+        "UseableIn": "GAME"
+      },
+      {
+        "id": "END_FORCEATTACK",
+        "Key": "KEY_NONE",
+        "Modifiers": "CTRL",
+        "UseableIn": "GAME"
+      },
+      {
+        "id": "BEGIN_WAYPOINTS",
+        "Key": "KEY_NONE",
+        "Modifiers": "ALT",
+        "UseableIn": "GAME"
+      },
+      {
+        "id": "END_WAYPOINTS",
+        "Key": "KEY_NONE",
+        "Modifiers": "ALT",
+        "UseableIn": "GAME"
+      }
+    ]
+  },
+  "pathfindConstants": {
+    "PATHFIND_CLOSE_ENOUGH": 1,
+    "PATHFIND_CELL_SIZE": 10,
+    "PATHFIND_CELL_SIZE_F": 10,
+    "PATHFIND_QUEUE_LEN": 512,
+    "ZONE_BLOCK_SIZE": 10
+  },
+  "coreObjects": [
+    {
+      "object": "AmericaCommandCenter",
+      "sourceFile": "/private/tmp/zh_refs/GeneralsGamePatch/Patch104pZH/GameFilesOriginalZH/Data/INI/Object/FactionBuilding.ini",
+      "BuildCost": 2000,
+      "BuildTime": 45,
+      "VisionRange": 300,
+      "ShroudClearingRange": 300,
+      "KindOf": "PRELOAD STRUCTURE SELECTABLE IMMOBILE COMMANDCENTER SCORE CAPTURABLE FS_FACTORY AUTO_RALLYPOINT MP_COUNT_FOR_VICTORY",
+      "MaxHealth": 5000
+    },
+    {
+      "object": "AmericaSupplyCenter",
+      "sourceFile": "/private/tmp/zh_refs/GeneralsGamePatch/Patch104pZH/GameFilesOriginalZH/Data/INI/Object/FactionBuilding.ini",
+      "BuildCost": 2000,
+      "BuildTime": 10,
+      "VisionRange": 200,
+      "ShroudClearingRange": 200,
+      "KindOf": "PRELOAD STRUCTURE SELECTABLE IMMOBILE CASH_GENERATOR SCORE CAPTURABLE AUTO_RALLYPOINT MP_COUNT_FOR_VICTORY CANNOT_BUILD_NEAR_SUPPLIES FS_SUPPLY_CENTER",
+      "MaxHealth": 2000
+    },
+    {
+      "object": "AmericaBarracks",
+      "sourceFile": "/private/tmp/zh_refs/GeneralsGamePatch/Patch104pZH/GameFilesOriginalZH/Data/INI/Object/FactionBuilding.ini",
+      "BuildCost": 600,
+      "BuildTime": 10,
+      "VisionRange": 200,
+      "ShroudClearingRange": 200,
+      "KindOf": "PRELOAD STRUCTURE SELECTABLE IMMOBILE HEAL_PAD SCORE CAPTURABLE FS_FACTORY AUTO_RALLYPOINT MP_COUNT_FOR_VICTORY FS_BARRACKS",
+      "MaxHealth": 1000
+    },
+    {
+      "object": "AmericaWarFactory",
+      "sourceFile": "/private/tmp/zh_refs/GeneralsGamePatch/Patch104pZH/GameFilesOriginalZH/Data/INI/Object/FactionBuilding.ini",
+      "BuildCost": 2000,
+      "BuildTime": 15,
+      "VisionRange": 200,
+      "ShroudClearingRange": 200,
+      "KindOf": "PRELOAD STRUCTURE SELECTABLE IMMOBILE REPAIR_PAD SCORE CAPTURABLE FS_FACTORY AUTO_RALLYPOINT MP_COUNT_FOR_VICTORY FS_WARFACTORY",
+      "MaxHealth": 2000
+    },
+    {
+      "object": "GLACommandCenter",
+      "sourceFile": "/private/tmp/zh_refs/GeneralsGamePatch/Patch104pZH/GameFilesOriginalZH/Data/INI/Object/FactionBuilding.ini",
+      "BuildCost": 2000,
+      "BuildTime": 45,
+      "VisionRange": 300,
+      "ShroudClearingRange": 300,
+      "KindOf": "PRELOAD STRUCTURE SELECTABLE IMMOBILE COMMANDCENTER CAPTURABLE FS_FACTORY AUTO_RALLYPOINT MP_COUNT_FOR_VICTORY SCORE_CREATE",
+      "MaxHealth": 5000
+    },
+    {
+      "object": "GLASupplyStash",
+      "sourceFile": "/private/tmp/zh_refs/GeneralsGamePatch/Patch104pZH/GameFilesOriginalZH/Data/INI/Object/FactionBuilding.ini",
+      "BuildCost": 1500,
+      "BuildTime": 10,
+      "VisionRange": 200,
+      "ShroudClearingRange": 200,
+      "KindOf": "PRELOAD STRUCTURE SELECTABLE IMMOBILE CASH_GENERATOR CAPTURABLE AUTO_RALLYPOINT MP_COUNT_FOR_VICTORY SCORE_CREATE CANNOT_BUILD_NEAR_SUPPLIES FS_SUPPLY_CENTER IGNORE_DOCKING_BONES",
+      "MaxHealth": 2000
+    },
+    {
+      "object": "GLABarracks",
+      "sourceFile": "/private/tmp/zh_refs/GeneralsGamePatch/Patch104pZH/GameFilesOriginalZH/Data/INI/Object/FactionBuilding.ini",
+      "BuildCost": 500,
+      "BuildTime": 10,
+      "VisionRange": 200,
+      "ShroudClearingRange": 200,
+      "KindOf": "PRELOAD STRUCTURE SELECTABLE IMMOBILE HEAL_PAD CAPTURABLE FS_FACTORY AUTO_RALLYPOINT MP_COUNT_FOR_VICTORY SCORE_CREATE FS_BARRACKS",
+      "MaxHealth": 1000
+    },
+    {
+      "object": "GLAArmsDealer",
+      "sourceFile": "/private/tmp/zh_refs/GeneralsGamePatch/Patch104pZH/GameFilesOriginalZH/Data/INI/Object/FactionBuilding.ini",
+      "BuildCost": 2500,
+      "BuildTime": 15,
+      "VisionRange": 200,
+      "ShroudClearingRange": 200,
+      "KindOf": "PRELOAD STRUCTURE SELECTABLE IMMOBILE REPAIR_PAD CAPTURABLE FS_TECHNOLOGY AUTO_RALLYPOINT MP_COUNT_FOR_VICTORY SCORE_CREATE FS_FACTORY FS_WARFACTORY",
+      "MaxHealth": 2000
+    },
+    {
+      "object": "ChinaCommandCenter",
+      "sourceFile": "/private/tmp/zh_refs/GeneralsGamePatch/Patch104pZH/GameFilesOriginalZH/Data/INI/Object/FactionBuilding.ini",
+      "BuildCost": 2000,
+      "BuildTime": 45,
+      "VisionRange": 300,
+      "ShroudClearingRange": 300,
+      "KindOf": "PRELOAD STRUCTURE SELECTABLE IMMOBILE COMMANDCENTER SCORE CAPTURABLE FS_FACTORY AUTO_RALLYPOINT MP_COUNT_FOR_VICTORY",
+      "MaxHealth": 5000
+    },
+    {
+      "object": "ChinaSupplyCenter",
+      "sourceFile": "/private/tmp/zh_refs/GeneralsGamePatch/Patch104pZH/GameFilesOriginalZH/Data/INI/Object/FactionBuilding.ini",
+      "BuildCost": 1500,
+      "BuildTime": 10,
+      "VisionRange": 200,
+      "ShroudClearingRange": 200,
+      "KindOf": "PRELOAD STRUCTURE SELECTABLE IMMOBILE CASH_GENERATOR SCORE CAPTURABLE AUTO_RALLYPOINT MP_COUNT_FOR_VICTORY CANNOT_BUILD_NEAR_SUPPLIES FS_SUPPLY_CENTER",
+      "MaxHealth": 2000
+    },
+    {
+      "object": "ChinaBarracks",
+      "sourceFile": "/private/tmp/zh_refs/GeneralsGamePatch/Patch104pZH/GameFilesOriginalZH/Data/INI/Object/FactionBuilding.ini",
+      "BuildCost": 500,
+      "BuildTime": 10,
+      "VisionRange": 200,
+      "ShroudClearingRange": 200,
+      "KindOf": "PRELOAD STRUCTURE SELECTABLE IMMOBILE HEAL_PAD SCORE CAPTURABLE FS_FACTORY AUTO_RALLYPOINT MP_COUNT_FOR_VICTORY FS_BARRACKS",
+      "MaxHealth": 1000
+    },
+    {
+      "object": "ChinaWarFactory",
+      "sourceFile": "/private/tmp/zh_refs/GeneralsGamePatch/Patch104pZH/GameFilesOriginalZH/Data/INI/Object/FactionBuilding.ini",
+      "BuildCost": 2000,
+      "BuildTime": 15,
+      "VisionRange": 200,
+      "ShroudClearingRange": 200,
+      "KindOf": "PRELOAD STRUCTURE SELECTABLE IMMOBILE REPAIR_PAD SCORE CAPTURABLE FS_FACTORY AUTO_RALLYPOINT MP_COUNT_FOR_VICTORY FS_WARFACTORY",
+      "MaxHealth": 2000
+    },
+    {
+      "object": "AmericaVehicleDozer",
+      "sourceFile": "/private/tmp/zh_refs/GeneralsGamePatch/Patch104pZH/GameFilesOriginalZH/Data/INI/Object/AmericaVehicle.ini",
+      "BuildCost": 1000,
+      "BuildTime": 5,
+      "VisionRange": 200,
+      "ShroudClearingRange": 200,
+      "KindOf": "PRELOAD VEHICLE SCORE SELECTABLE CAN_CAST_REFLECTIONS DOZER",
+      "MaxHealth": 250,
+      "Locomotor": "SET_NORMAL AmericaVehicleDozerLocomotor"
+    },
+    {
+      "object": "GLAInfantryWorker",
+      "sourceFile": "/private/tmp/zh_refs/GeneralsGamePatch/Patch104pZH/GameFilesOriginalZH/Data/INI/Object/GLAInfantry.ini",
+      "VisionRange": 100,
+      "ShroudClearingRange": 200,
+      "BuildCost": 200,
+      "BuildTime": 3,
+      "KindOf": "PRELOAD SELECTABLE CAN_CAST_REFLECTIONS INFANTRY SALVAGER DOZER HARVESTER SCORE",
+      "MaxHealth": 100,
+      "Locomotor": "SET_NORMAL FastHumanLocomotor"
+    },
+    {
+      "object": "ChinaVehicleDozer",
+      "sourceFile": "/private/tmp/zh_refs/GeneralsGamePatch/Patch104pZH/GameFilesOriginalZH/Data/INI/Object/ChinaVehicle.ini",
+      "BuildCost": 1000,
+      "BuildTime": 5,
+      "VisionRange": 150,
+      "ShroudClearingRange": 300,
+      "KindOf": "PRELOAD VEHICLE SCORE SELECTABLE CAN_CAST_REFLECTIONS DOZER",
+      "MaxHealth": 250,
+      "Locomotor": "SET_NORMAL ChinaVehicleDozerLocomotor"
+    },
+    {
+      "object": "AmericaInfantryRanger",
+      "sourceFile": "/private/tmp/zh_refs/GeneralsGamePatch/Patch104pZH/GameFilesOriginalZH/Data/INI/Object/AmericaInfantry.ini",
+      "VisionRange": 100,
+      "ShroudClearingRange": 400,
+      "BuildCost": 225,
+      "BuildTime": 5,
+      "KindOf": "PRELOAD SELECTABLE CAN_ATTACK ATTACK_NEEDS_LINE_OF_SIGHT CAN_CAST_REFLECTIONS INFANTRY CAN_RAPPEL SCORE",
+      "MaxHealth": 180,
+      "Locomotor": "SET_NORMAL BasicHumanLocomotor"
+    },
+    {
+      "object": "GLAInfantryRebel",
+      "sourceFile": "/private/tmp/zh_refs/GeneralsGamePatch/Patch104pZH/GameFilesOriginalZH/Data/INI/Object/GLAInfantry.ini",
+      "VisionRange": 150,
+      "ShroudClearingRange": 300,
+      "BuildCost": 150,
+      "BuildTime": 5,
+      "KindOf": "PRELOAD SELECTABLE CAN_ATTACK ATTACK_NEEDS_LINE_OF_SIGHT CAN_CAST_REFLECTIONS INFANTRY SALVAGER SCORE",
+      "MaxHealth": 120,
+      "Locomotor": "SET_NORMAL BasicHumanLocomotor"
+    },
+    {
+      "object": "ChinaInfantryRedguard",
+      "sourceFile": "/private/tmp/zh_refs/GeneralsGamePatch/Patch104pZH/GameFilesOriginalZH/Data/INI/Object/ChinaInfantry.ini",
+      "VisionRange": 100,
+      "ShroudClearingRange": 200,
+      "BuildCost": 300,
+      "BuildTime": 10,
+      "KindOf": "PRELOAD SELECTABLE CAN_ATTACK ATTACK_NEEDS_LINE_OF_SIGHT CAN_CAST_REFLECTIONS INFANTRY SCORE PARACHUTABLE",
+      "MaxHealth": 120,
+      "Locomotor": "SET_NORMAL RedguardLocomotor"
+    },
+    {
+      "object": "AmericaTankCrusader",
+      "sourceFile": "/private/tmp/zh_refs/GeneralsGamePatch/Patch104pZH/GameFilesOriginalZH/Data/INI/Object/AmericaVehicle.ini",
+      "BuildCost": 900,
+      "BuildTime": 10,
+      "VisionRange": 150,
+      "ShroudClearingRange": 300,
+      "KindOf": "PRELOAD SELECTABLE CAN_ATTACK ATTACK_NEEDS_LINE_OF_SIGHT CAN_CAST_REFLECTIONS VEHICLE SCORE",
+      "MaxHealth": 480,
+      "Locomotor": "SET_NORMAL CrusaderLocomotor"
+    },
+    {
+      "object": "GLATankScorpion",
+      "sourceFile": "/private/tmp/zh_refs/GeneralsGamePatch/Patch104pZH/GameFilesOriginalZH/Data/INI/Object/GLAVehicle.ini",
+      "BuildCost": 600,
+      "BuildTime": 7,
+      "VisionRange": 125,
+      "ShroudClearingRange": 300,
+      "KindOf": "PRELOAD SELECTABLE CAN_ATTACK ATTACK_NEEDS_LINE_OF_SIGHT CAN_CAST_REFLECTIONS VEHICLE SALVAGER WEAPON_SALVAGER SCORE",
+      "MaxHealth": 370,
+      "Locomotor": "SET_NORMAL ScorpionLocomotor"
+    },
+    {
+      "object": "ChinaTankBattleMaster",
+      "sourceFile": "/private/tmp/zh_refs/GeneralsGamePatch/Patch104pZH/GameFilesOriginalZH/Data/INI/Object/ChinaVehicle.ini",
+      "BuildCost": 800,
+      "BuildTime": 10,
+      "VisionRange": 150,
+      "ShroudClearingRange": 300,
+      "KindOf": "PRELOAD SELECTABLE CAN_ATTACK ATTACK_NEEDS_LINE_OF_SIGHT CAN_CAST_REFLECTIONS VEHICLE SCORE",
+      "MaxHealth": 400,
+      "Locomotor": "SET_NORMAL BattleMasterLocomotor"
+    }
+  ]
+}

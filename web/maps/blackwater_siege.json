@@ -1,0 +1,203 @@
+{
+  "mapId": "blackwater_siege",
+  "name": "Blackwater Siege",
+  "description": "Large river crossings and backline raid paths for coordinated 3v3 play. Original clean-room homage pacing.",
+  "width": 1360,
+  "height": 820,
+  "size": "large",
+  "terrainLayers": [
+    "base",
+    "water",
+    "obstacles",
+    "resource",
+    "objective"
+  ],
+  "passabilityGrid": {
+    "cellSize": 10
+  },
+  "terrainTheme": {
+    "id": "winter",
+    "baseGradient": [
+      "#7c8a99",
+      "#5d6a7a",
+      "#3f4b5a"
+    ],
+    "gridColor": "rgba(215, 235, 255, 0.16)",
+    "obstacleGradient": [
+      "#607080",
+      "#3f4f5f"
+    ],
+    "waterColor": "rgba(92, 144, 177, 0.38)",
+    "waterEdge": "rgba(192, 226, 245, 0.34)",
+    "decalColor": "rgba(21, 29, 37, 0.2)"
+  },
+  "waterBodies": [
+    {
+      "x": 163,
+      "y": 369,
+      "w": 1033,
+      "h": 98,
+      "rotation": 0.03
+    }
+  ],
+  "scrubPatches": [
+    {
+      "x": 272,
+      "y": 164,
+      "rx": 84,
+      "ry": 50
+    },
+    {
+      "x": 1088,
+      "y": 639,
+      "rx": 98,
+      "ry": 58
+    },
+    {
+      "x": 680,
+      "y": 410,
+      "rx": 190,
+      "ry": 120
+    }
+  ],
+  "obstacles": [
+    {
+      "x": 400,
+      "y": 128,
+      "w": 99,
+      "h": 134
+    },
+    {
+      "x": 591,
+      "y": 110,
+      "w": 150,
+      "h": 140
+    },
+    {
+      "x": 795,
+      "y": 114,
+      "w": 138,
+      "h": 104
+    },
+    {
+      "x": 388,
+      "y": 399,
+      "w": 138,
+      "h": 97
+    },
+    {
+      "x": 633,
+      "y": 406,
+      "w": 143,
+      "h": 81
+    },
+    {
+      "x": 826,
+      "y": 431,
+      "w": 89,
+      "h": 82
+    }
+  ],
+  "resourceNodes": [
+    {
+      "id": "res_a_safe_top",
+      "x": 180,
+      "y": 196,
+      "amount": 4400,
+      "radius": 24
+    },
+    {
+      "id": "res_a_safe_bot",
+      "x": 210,
+      "y": 623,
+      "amount": 4400,
+      "radius": 24
+    },
+    {
+      "id": "res_b_safe_top",
+      "x": 1180,
+      "y": 196,
+      "amount": 4400,
+      "radius": 24
+    },
+    {
+      "id": "res_b_safe_bot",
+      "x": 1150,
+      "y": 623,
+      "amount": 4400,
+      "radius": 24
+    },
+    {
+      "id": "res_mid_top",
+      "x": 680,
+      "y": 196,
+      "amount": 3600,
+      "radius": 24
+    },
+    {
+      "id": "res_mid_bot",
+      "x": 680,
+      "y": 623,
+      "amount": 3600,
+      "radius": 24
+    }
+  ],
+  "objectiveNodes": [
+    {
+      "id": "obj_top",
+      "x": 680,
+      "y": 114,
+      "radius": 46
+    },
+    {
+      "id": "obj_mid",
+      "x": 680,
+      "y": 410,
+      "radius": 60
+    },
+    {
+      "id": "obj_bot",
+      "x": 680,
+      "y": 705,
+      "radius": 46
+    }
+  ],
+  "spawnProfiles": {
+    "3v3": {
+      "teamA": [
+        {
+          "slot": 0,
+          "x": 124,
+          "y": 205
+        },
+        {
+          "slot": 1,
+          "x": 124,
+          "y": 410
+        },
+        {
+          "slot": 2,
+          "x": 124,
+          "y": 615
+        }
+      ],
+      "teamB": [
+        {
+          "slot": 0,
+          "x": 1236,
+          "y": 205
+        },
+        {
+          "slot": 1,
+          "x": 1236,
+          "y": 410
+        },
+        {
+          "slot": 2,
+          "x": 1236,
+          "y": 615
+        }
+      ]
+    }
+  }
+}

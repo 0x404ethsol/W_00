@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Frontline Crucible | Theater Command</title>
+    <link rel="stylesheet" href="/game.css" />
+  </head>
+  <body>
+    <main class="war-theater">
+      <section class="battlefield-stage">
+        <canvas id="battlefield-3d" width="1200" height="720" aria-hidden="true"></canvas>
+        <canvas id="battlefield" width="1200" height="720"></canvas>
+        <div class="battlefield-vignette" aria-hidden="true"></div>
+
+        <header class="hud-topbar" id="hud-panel">
+          <div class="hud-metric">
+            <span>Clock</span>
+            <strong id="hud-time">00:00</strong>
+          </div>
+          <div class="hud-metric">
+            <span>Credits</span>
+            <strong id="hud-resources">0</strong>
+          </div>
+          <div class="hud-metric">
+            <span>Enemy Credits</span>
+            <strong id="hud-enemy-resources">0</strong>
+          </div>
+          <div class="hud-metric">
+            <span>Control</span>
+            <strong id="hud-score">0 - 0</strong>
+          </div>
+          <div class="hud-metric">
+            <span>Synergy</span>
+            <strong id="hud-synergy">0%</strong>
+          </div>
+          <div class="hud-metric">
+            <span>Power</span>
+            <strong id="hud-power">100</strong>
+          </div>
+          <div class="hud-metric">
+            <span>Spike</span>
+            <strong id="hud-spike">Inactive</strong>
+          </div>
+        </header>
+
+        <nav class="mode-ribbon" aria-label="Combat mode">
+          <button class="mode-chip" data-mode="1v1" type="button">1v1</button>
+          <button class="mode-chip active" data-mode="2v2" type="button">2v2</button>
+          <button class="mode-chip" data-mode="3v3" type="button">3v3</button>
+        </nav>
+
+        <div class="status-ticker">
+          <p id="game-status" class="status">Capture objectives for income. Destroy the enemy HQ to win.</p>
+        </div>
+      </section>
+
+      <aside class="command-sidebar">
+        <header class="sidebar-head">
+          <div class="sidebar-title">
+            <p class="kicker">ORIGINAL RTS PROTOTYPE</p>
+            <h1>Frontline Crucible</h1>
+            <p id="general-signature" class="general-signature">Commander profile loading...</p>
+          </div>
+          <div id="faction-sigil" class="faction-sigil" aria-hidden="true"></div>
+          <div class="head-actions">
+            <a class="console-link" href="/">Console</a>
+            <button id="toggle-renderer" type="button">3D Render</button>
+            <button id="restart-match" type="button">Restart</button>
+          </div>
+        </header>
+
+        <section class="radar-panel" aria-label="Tactical radar">
+          <div class="panel-label-row">
+            <h2>Tactical Radar</h2>
+            <p>Sector A7</p>
+          </div>
+          <div class="radar-frame">
+            <canvas id="mini-map" width="300" height="182"></canvas>
+            <div class="radar-scan" aria-hidden="true"></div>
+          </div>
+        </section>
+
+        <details class="setup-drawer" open>
+          <summary>Battle Setup</summary>
+          <div class="setup-panel">
+            <label>
+              Mode
+              <select id="mode-select">
+                <option value="1v1">1v1 Duel</option>
+                <option value="2v2" selected>2v2 Team Clash</option>
+                <option value="3v3">3v3 Warfront</option>
+              </select>
+            </label>
+            <label>
+              Map Size
+              <select id="map-size-select">
+                <option value="any" selected>Any Size</option>
+                <option value="small">Small</option>
+                <option value="medium">Medium</option>
+                <option value="large">Large</option>
+              </select>
+            </label>
+            <label>
+              Battlefield
+              <select id="map-select"></select>
+            </label>
+            <p id="map-description" class="map-description">Loading map data...</p>
+            <label>
+              Team A Role
+              <select id="role-select-a">
+                <option value="macro_anchor" selected>Macro Anchor</option>
+                <option value="harass">Harass</option>
+                <option value="air_control">Air Control</option>
+                <option value="support">Support</option>
+                <option value="flex">Flex</option>
+              </select>
+            </label>
+            <label>
+              Team A Faction
+              <select id="faction-select-a"></select>
+            </label>
+            <label>
+              Team A General
+              <select id="general-select-a"></select>
+            </label>
+            <label>
+              Team B Role
+              <select id="role-select-b">
+                <option value="macro_anchor">Macro Anchor</option>
+                <option value="harass" selected>Harass</option>
+                <option value="air_control">Air Control</option>
+                <option value="support">Support</option>
+                <option value="flex">Flex</option>
+              </select>
+            </label>
+            <label>
+              Team B Faction
+              <select id="faction-select-b"></select>
+            </label>
+            <label>
+              Team B General
+              <select id="general-select-b"></select>
+            </label>
+            <label>
+              Team A Skin
+              <select id="skin-select-a"></select>
+            </label>
+            <label>
+              Team B Skin
+              <select id="skin-select-b"></select>
+            </label>
+            <p id="general-primer" class="map-description">
+              General specialists branch from core faction units. Pick command style before launch.
+            </p>
+            <button id="apply-setup" type="button">Apply Setup</button>
+          </div>
+        </details>
+
+        <section class="build-section">
+          <div class="panel-label-row">
+            <h2>Command Grid</h2>
+            <p>Core Orders</p>
+          </div>
+          <div class="build-grid">
+            <button id="spawn-worker" class="build-card build-card-worker" type="button">
+              <span class="card-icon" aria-hidden="true"></span>
+              <span id="card-label-worker" class="card-name">Supply Operator</span>
+              <em>W · 60</em>
+            </button>
+            <button id="spawn-rifle" class="build-card build-card-rifle" type="button">
+              <span class="card-icon" aria-hidden="true"></span>
+              <span id="card-label-rifle" class="card-name">Vanguard Squad</span>
+              <em>R · 90</em>
+            </button>
+            <button id="spawn-tank" class="build-card build-card-tank" type="button">
+              <span class="card-icon" aria-hidden="true"></span>
+              <span id="card-label-tank" class="card-name">Siege Crawler</span>
+              <em>T · 180</em>
+            </button>
+            <button id="general-unit-1" class="build-card build-card-general" type="button">
+              <span class="card-icon" aria-hidden="true"></span>
+              <span id="general-unit-1-label" class="card-name">General Unit I</span>
+              <em id="general-unit-1-meta">G1</em>
+            </button>
+            <button id="general-unit-2" class="build-card build-card-general" type="button">
+              <span class="card-icon" aria-hidden="true"></span>
+              <span id="general-unit-2-label" class="card-name">General Unit II</span>
+              <em id="general-unit-2-meta">G2</em>
+            </button>
+            <button id="general-unit-3" class="build-card build-card-general" type="button">
+              <span class="card-icon" aria-hidden="true"></span>
+              <span id="general-unit-3-label" class="card-name">General Unit III</span>
+              <em id="general-unit-3-meta">G3</em>
+            </button>
+            <button id="general-unit-4" class="build-card build-card-general" type="button">
+              <span class="card-icon" aria-hidden="true"></span>
+              <span id="general-unit-4-label" class="card-name">General Unit IV</span>
+              <em id="general-unit-4-meta">G4</em>
+            </button>
+            <button id="loan-btn" class="build-card build-card-loan support" type="button">
+              <span class="card-icon" aria-hidden="true"></span>
+              <span class="card-name">Emergency Credit</span>
+              <em>L · +140</em>
+            </button>
+            <button id="ability-a-btn" class="build-card build-card-ability support" type="button">
+              <span class="card-icon" aria-hidden="true"></span>
+              <span id="ability-a-label" class="card-name">Active Power A</span>
+              <em id="ability-a-meta">Q · 35E</em>
+              <span id="ability-a-hint" class="ability-hint">Point cast</span>
+              <span id="ability-a-cooldown" class="ability-cooldown" style="--cooldown: 0%">Q</span>
+            </button>
+            <button id="ability-b-btn" class="build-card build-card-ability support" type="button">
+              <span class="card-icon" aria-hidden="true"></span>
+              <span id="ability-b-label" class="card-name">Active Power B</span>
+              <em id="ability-b-meta">E · 55E</em>
+              <span id="ability-b-hint" class="ability-hint">Area strike</span>
+              <span id="ability-b-cooldown" class="ability-cooldown" style="--cooldown: 0%">E</span>
+            </button>
+            <button id="synergy-btn" class="build-card build-card-synergy support" type="button">
+              <span class="card-icon" aria-hidden="true"></span>
+              <span class="card-name">Synergy Surge</span>
+              <em>U · Team Power</em>
+            </button>
+            <button id="export-replay" class="build-card build-card-replay utility" type="button">
+              <span class="card-icon" aria-hidden="true"></span>
+              <span class="card-name">Export Replay</span>
+              <em>Parity Snapshot</em>
+            </button>
+          </div>
+        </section>
+
+        <section class="control-help">
+          <p><code>Left click</code> select · <code>Right click</code> command · <code>Ctrl+0..9</code> groups</p>
+          <p><code>Minimap</code> left click select · right click issue order</p>
+          <p><code>Z/X/C/V</code> queue general unique units</p>
+          <p><code>Q / E</code> arm general powers · <code>Esc</code> cancel targeting</p>
+        </section>
+      </aside>
+    </main>
+
+    <script type="module" src="/game.js"></script>
+  </body>
+</html>

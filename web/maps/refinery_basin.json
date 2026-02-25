@@ -1,0 +1,221 @@
+{
+  "mapId": "refinery_basin",
+  "name": "Refinery Basin",
+  "description": "Resource-rich basin with rotating objective ownership and lane collapses. Original clean-room homage pacing.",
+  "width": 1320,
+  "height": 800,
+  "size": "large",
+  "terrainLayers": [
+    "base",
+    "water",
+    "obstacles",
+    "resource",
+    "objective"
+  ],
+  "passabilityGrid": {
+    "cellSize": 10
+  },
+  "terrainTheme": {
+    "id": "steppe",
+    "baseGradient": [
+      "#66714c",
+      "#4f5a3b",
+      "#384228"
+    ],
+    "gridColor": "rgba(197, 216, 172, 0.13)",
+    "obstacleGradient": [
+      "#50593f",
+      "#353c2a"
+    ],
+    "waterColor": "rgba(70, 129, 144, 0.32)",
+    "waterEdge": "rgba(176, 221, 227, 0.24)",
+    "decalColor": "rgba(24, 31, 17, 0.22)"
+  },
+  "waterBodies": [],
+  "scrubPatches": [
+    {
+      "x": 264,
+      "y": 160,
+      "rx": 84,
+      "ry": 50
+    },
+    {
+      "x": 1056,
+      "y": 624,
+      "rx": 98,
+      "ry": 58
+    },
+    {
+      "x": 660,
+      "y": 400,
+      "rx": 190,
+      "ry": 120
+    }
+  ],
+  "obstacles": [
+    {
+      "x": 396,
+      "y": 109,
+      "w": 106,
+      "h": 102
+    },
+    {
+      "x": 576,
+      "y": 122,
+      "w": 126,
+      "h": 91
+    },
+    {
+      "x": 811,
+      "y": 128,
+      "w": 179,
+      "h": 68
+    },
+    {
+      "x": 406,
+      "y": 412,
+      "w": 183,
+      "h": 73
+    },
+    {
+      "x": 587,
+      "y": 412,
+      "w": 105,
+      "h": 75
+    },
+    {
+      "x": 800,
+      "y": 402,
+      "w": 105,
+      "h": 86
+    }
+  ],
+  "resourceNodes": [
+    {
+      "id": "res_a_safe_top",
+      "x": 180,
+      "y": 192,
+      "amount": 4400,
+      "radius": 24
+    },
+    {
+      "id": "res_a_safe_bot",
+      "x": 210,
+      "y": 608,
+      "amount": 4400,
+      "radius": 24
+    },
+    {
+      "id": "res_b_safe_top",
+      "x": 1140,
+      "y": 192,
+      "amount": 4400,
+      "radius": 24
+    },
+    {
+      "id": "res_b_safe_bot",
+      "x": 1110,
+      "y": 608,
+      "amount": 4400,
+      "radius": 24
+    },
+    {
+      "id": "res_mid_top",
+      "x": 660,
+      "y": 192,
+      "amount": 3600,
+      "radius": 24
+    },
+    {
+      "id": "res_mid_bot",
+      "x": 660,
+      "y": 608,
+      "amount": 3600,
+      "radius": 24
+    }
+  ],
+  "objectiveNodes": [
+    {
+      "id": "obj_top",
+      "x": 660,
+      "y": 112,
+      "radius": 46
+    },
+    {
+      "id": "obj_mid",
+      "x": 660,
+      "y": 400,
+      "radius": 60
+    },
+    {
+      "id": "obj_bot",
+      "x": 660,
+      "y": 688,
+      "radius": 46
+    }
+  ],
+  "spawnProfiles": {
+    "2v2": {
+      "teamA": [
+        {
+          "slot": 0,
+          "x": 124,
+          "y": 267
+        },
+        {
+          "slot": 1,
+          "x": 124,
+          "y": 533
+        }
+      ],
+      "teamB": [
+        {
+          "slot": 0,
+          "x": 1196,
+          "y": 267
+        },
+        {
+          "slot": 1,
+          "x": 1196,
+          "y": 533
+        }
+      ]
+    },
+    "3v3": {
+      "teamA": [
+        {
+          "slot": 0,
+          "x": 124,
+          "y": 200
+        },
+        {
+          "slot": 1,
+          "x": 124,
+          "y": 400
+        },
+        {
+          "slot": 2,
+          "x": 124,
+          "y": 600
+        }
+      ],
+      "teamB": [
+        {
+          "slot": 0,
+          "x": 1196,
+          "y": 200
+        },
+        {
+          "slot": 1,
+          "x": 1196,
+          "y": 400
+        },
+        {
+          "slot": 2,
+          "x": 1196,
+          "y": 600
+        }
+      ]
+    }
+  }
+}

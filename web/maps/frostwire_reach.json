@@ -1,0 +1,64 @@
+{
+  "mapId": "frostwire_reach",
+  "name": "Frostwire Reach",
+  "description": "Frozen lanes and wire chokes where timing and flanks decide mid-map control.",
+  "width": 1200,
+  "height": 720,
+  "terrainLayers": ["base", "water", "obstacles", "resource", "objective"],
+  "passabilityGrid": { "cellSize": 10 },
+  "terrainTheme": {
+    "id": "frostwire",
+    "baseGradient": ["#5f7085", "#46586c", "#2b394a"],
+    "gridColor": "rgba(205, 228, 255, 0.14)",
+    "obstacleGradient": ["#536374", "#313f4d"],
+    "waterColor": "rgba(112, 171, 205, 0.33)",
+    "waterEdge": "rgba(217, 241, 255, 0.3)",
+    "decalColor": "rgba(17, 27, 39, 0.18)"
+  },
+  "waterBodies": [
+    { "x": 248, "y": 308, "w": 708, "h": 96, "rotation": 0.02 }
+  ],
+  "scrubPatches": [
+    { "x": 168, "y": 122, "rx": 78, "ry": 38 },
+    { "x": 1040, "y": 590, "rx": 82, "ry": 38 },
+    { "x": 600, "y": 362, "rx": 206, "ry": 116 }
+  ],
+  "obstacles": [
+    { "x": 334, "y": 162, "w": 122, "h": 82 },
+    { "x": 334, "y": 476, "w": 122, "h": 82 },
+    { "x": 534, "y": 94, "w": 132, "h": 142 },
+    { "x": 534, "y": 486, "w": 132, "h": 142 },
+    { "x": 744, "y": 162, "w": 122, "h": 82 },
+    { "x": 744, "y": 476, "w": 122, "h": 82 }
+  ],
+  "resourceNodes": [
+    { "id": "res_a_inner", "x": 214, "y": 234, "amount": 4200, "radius": 24 },
+    { "id": "res_a_outer", "x": 228, "y": 514, "amount": 4200, "radius": 24 },
+    { "id": "res_b_inner", "x": 986, "y": 234, "amount": 4200, "radius": 24 },
+    { "id": "res_b_outer", "x": 972, "y": 514, "amount": 4200, "radius": 24 },
+    { "id": "res_mid_north", "x": 600, "y": 202, "amount": 3500, "radius": 23 },
+    { "id": "res_mid_south", "x": 600, "y": 518, "amount": 3500, "radius": 23 }
+  ],
+  "objectiveNodes": [
+    { "id": "obj_north", "x": 600, "y": 132, "radius": 46 },
+    { "id": "obj_center", "x": 600, "y": 360, "radius": 62 },
+    { "id": "obj_south", "x": 600, "y": 588, "radius": 46 }
+  ],
+  "spawnProfiles": {
+    "1v1": {
+      "teamA": [{ "slot": 0, "x": 140, "y": 360 }],
+      "teamB": [{ "slot": 0, "x": 1060, "y": 360 }]
+    },
+    "2v2": {
+      "teamA": [
+        { "slot": 0, "x": 140, "y": 228 },
+        { "slot": 1, "x": 140, "y": 492 }
+      ],
+      "teamB": [
+        { "slot": 0, "x": 1060, "y": 228 },
+        { "slot": 1, "x": 1060, "y": 492 }
+      ]
+    }
+  },
+  "size": "small"
+}

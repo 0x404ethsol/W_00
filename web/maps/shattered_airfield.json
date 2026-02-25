@@ -1,0 +1,185 @@
+{
+  "mapId": "shattered_airfield",
+  "name": "Shattered Airfield",
+  "description": "Open team engagements around runway lines and vulnerable side economies. Original clean-room homage pacing.",
+  "width": 1280,
+  "height": 760,
+  "size": "medium",
+  "terrainLayers": [
+    "base",
+    "water",
+    "obstacles",
+    "resource",
+    "objective"
+  ],
+  "passabilityGrid": {
+    "cellSize": 10
+  },
+  "terrainTheme": {
+    "id": "urban",
+    "baseGradient": [
+      "#4c5663",
+      "#3d4654",
+      "#2c333f"
+    ],
+    "gridColor": "rgba(190, 204, 225, 0.15)",
+    "obstacleGradient": [
+      "#5a616c",
+      "#363d47"
+    ],
+    "waterColor": "rgba(78, 121, 148, 0.32)",
+    "waterEdge": "rgba(180, 211, 231, 0.24)",
+    "decalColor": "rgba(13, 17, 24, 0.24)"
+  },
+  "waterBodies": [],
+  "scrubPatches": [
+    {
+      "x": 256,
+      "y": 152,
+      "rx": 84,
+      "ry": 50
+    },
+    {
+      "x": 1024,
+      "y": 592,
+      "rx": 98,
+      "ry": 58
+    },
+    {
+      "x": 640,
+      "y": 380,
+      "rx": 190,
+      "ry": 120
+    }
+  ],
+  "obstacles": [
+    {
+      "x": 387,
+      "y": 125,
+      "w": 177,
+      "h": 135
+    },
+    {
+      "x": 590,
+      "y": 136,
+      "w": 164,
+      "h": 88
+    },
+    {
+      "x": 762,
+      "y": 106,
+      "w": 165,
+      "h": 100
+    },
+    {
+      "x": 401,
+      "y": 403,
+      "w": 161,
+      "h": 99
+    },
+    {
+      "x": 596,
+      "y": 413,
+      "w": 179,
+      "h": 89
+    },
+    {
+      "x": 758,
+      "y": 417,
+      "w": 90,
+      "h": 132
+    }
+  ],
+  "resourceNodes": [
+    {
+      "id": "res_a_safe_top",
+      "x": 180,
+      "y": 182,
+      "amount": 4400,
+      "radius": 24
+    },
+    {
+      "id": "res_a_safe_bot",
+      "x": 210,
+      "y": 577,
+      "amount": 4400,
+      "radius": 24
+    },
+    {
+      "id": "res_b_safe_top",
+      "x": 1100,
+      "y": 182,
+      "amount": 4400,
+      "radius": 24
+    },
+    {
+      "id": "res_b_safe_bot",
+      "x": 1070,
+      "y": 577,
+      "amount": 4400,
+      "radius": 24
+    },
+    {
+      "id": "res_mid_top",
+      "x": 640,
+      "y": 182,
+      "amount": 3600,
+      "radius": 24
+    },
+    {
+      "id": "res_mid_bot",
+      "x": 640,
+      "y": 577,
+      "amount": 3600,
+      "radius": 24
+    }
+  ],
+  "objectiveNodes": [
+    {
+      "id": "obj_top",
+      "x": 640,
+      "y": 106,
+      "radius": 46
+    },
+    {
+      "id": "obj_mid",
+      "x": 640,
+      "y": 380,
+      "radius": 60
+    },
+    {
+      "id": "obj_bot",
+      "x": 640,
+      "y": 653,
+      "radius": 46
+    }
+  ],
+  "spawnProfiles": {
+    "2v2": {
+      "teamA": [
+        {
+          "slot": 0,
+          "x": 124,
+          "y": 253
+        },
+        {
+          "slot": 1,
+          "x": 124,
+          "y": 507
+        }
+      ],
+      "teamB": [
+        {
+          "slot": 0,
+          "x": 1156,
+          "y": 253
+        },
+        {
+          "slot": 1,
+          "x": 1156,
+          "y": 507
+        }
+      ]
+    }
+  }
+}

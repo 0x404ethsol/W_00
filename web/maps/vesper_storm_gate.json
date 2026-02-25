@@ -1,0 +1,63 @@
+{
+  "mapId": "vesper_storm_gate",
+  "name": "Vesper Storm Gate",
+  "description": "Volcanic large-team map with storm corridors and decisive center siege gates.",
+  "width": 1440,
+  "height": 840,
+  "terrainLayers": ["base", "water", "obstacles", "resource", "objective"],
+  "passabilityGrid": { "cellSize": 10 },
+  "terrainTheme": {
+    "id": "vesper_storm",
+    "baseGradient": ["#6a5146", "#4f3a33", "#311f1b"],
+    "gridColor": "rgba(255, 216, 188, 0.11)",
+    "obstacleGradient": ["#6d4f41", "#422f26"],
+    "waterColor": "rgba(137, 103, 88, 0.24)",
+    "waterEdge": "rgba(255, 207, 176, 0.2)",
+    "decalColor": "rgba(24, 14, 12, 0.24)"
+  },
+  "waterBodies": [
+    { "x": 348, "y": 760, "w": 760, "h": 56, "rotation": -0.03 }
+  ],
+  "scrubPatches": [
+    { "x": 226, "y": 204, "rx": 94, "ry": 46 },
+    { "x": 1248, "y": 642, "rx": 98, "ry": 54 },
+    { "x": 720, "y": 424, "rx": 266, "ry": 154 }
+  ],
+  "obstacles": [
+    { "x": 398, "y": 170, "w": 152, "h": 96 },
+    { "x": 398, "y": 578, "w": 152, "h": 96 },
+    { "x": 644, "y": 102, "w": 188, "h": 148 },
+    { "x": 644, "y": 292, "w": 188, "h": 256 },
+    { "x": 644, "y": 598, "w": 188, "h": 148 },
+    { "x": 890, "y": 170, "w": 152, "h": 96 },
+    { "x": 890, "y": 578, "w": 152, "h": 96 }
+  ],
+  "resourceNodes": [
+    { "id": "res_a_upper", "x": 280, "y": 236, "amount": 4600, "radius": 24 },
+    { "id": "res_a_lower", "x": 296, "y": 604, "amount": 4600, "radius": 24 },
+    { "id": "res_b_upper", "x": 1160, "y": 236, "amount": 4600, "radius": 24 },
+    { "id": "res_b_lower", "x": 1144, "y": 604, "amount": 4600, "radius": 24 },
+    { "id": "res_mid_upper", "x": 720, "y": 216, "amount": 3900, "radius": 24 },
+    { "id": "res_mid_lower", "x": 720, "y": 624, "amount": 3900, "radius": 24 }
+  ],
+  "objectiveNodes": [
+    { "id": "obj_upper", "x": 720, "y": 140, "radius": 52 },
+    { "id": "obj_center", "x": 720, "y": 420, "radius": 68 },
+    { "id": "obj_lower", "x": 720, "y": 700, "radius": 52 }
+  ],
+  "spawnProfiles": {
+    "3v3": {
+      "teamA": [
+        { "slot": 0, "x": 190, "y": 202 },
+        { "slot": 1, "x": 190, "y": 420 },
+        { "slot": 2, "x": 190, "y": 638 }
+      ],
+      "teamB": [
+        { "slot": 0, "x": 1250, "y": 202 },
+        { "slot": 1, "x": 1250, "y": 420 },
+        { "slot": 2, "x": 1250, "y": 638 }
+      ]
+    }
+  },
+  "size": "large"
+}

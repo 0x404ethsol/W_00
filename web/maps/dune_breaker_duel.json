@@ -1,0 +1,175 @@
+{
+  "mapId": "dune_breaker_duel",
+  "name": "Dune Breaker Duel",
+  "description": "Fast desert lanes with mirrored pressure ramps and center contest pivots. Original clean-room homage pacing.",
+  "width": 1200,
+  "height": 720,
+  "size": "small",
+  "terrainLayers": [
+    "base",
+    "water",
+    "obstacles",
+    "resource",
+    "objective"
+  ],
+  "passabilityGrid": {
+    "cellSize": 10
+  },
+  "terrainTheme": {
+    "id": "desert",
+    "baseGradient": [
+      "#8c7457",
+      "#6d583f",
+      "#4f3c2c"
+    ],
+    "gridColor": "rgba(233, 209, 169, 0.14)",
+    "obstacleGradient": [
+      "#5d4d40",
+      "#3f3329"
+    ],
+    "waterColor": "rgba(86, 130, 153, 0.36)",
+    "waterEdge": "rgba(183, 218, 236, 0.28)",
+    "decalColor": "rgba(28, 19, 13, 0.22)"
+  },
+  "waterBodies": [],
+  "scrubPatches": [
+    {
+      "x": 240,
+      "y": 144,
+      "rx": 84,
+      "ry": 50
+    },
+    {
+      "x": 960,
+      "y": 561,
+      "rx": 98,
+      "ry": 58
+    },
+    {
+      "x": 600,
+      "y": 360,
+      "rx": 190,
+      "ry": 120
+    }
+  ],
+  "obstacles": [
+    {
+      "x": 361,
+      "y": 99,
+      "w": 134,
+      "h": 126
+    },
+    {
+      "x": 543,
+      "y": 80,
+      "w": 112,
+      "h": 98
+    },
+    {
+      "x": 734,
+      "y": 132,
+      "w": 171,
+      "h": 140
+    },
+    {
+      "x": 364,
+      "y": 394,
+      "w": 130,
+      "h": 129
+    },
+    {
+      "x": 516,
+      "y": 378,
+      "w": 175,
+      "h": 81
+    },
+    {
+      "x": 744,
+      "y": 385,
+      "w": 147,
+      "h": 131
+    }
+  ],
+  "resourceNodes": [
+    {
+      "id": "res_a_safe_top",
+      "x": 180,
+      "y": 172,
+      "amount": 4400,
+      "radius": 24
+    },
+    {
+      "id": "res_a_safe_bot",
+      "x": 210,
+      "y": 547,
+      "amount": 4400,
+      "radius": 24
+    },
+    {
+      "id": "res_b_safe_top",
+      "x": 1020,
+      "y": 172,
+      "amount": 4400,
+      "radius": 24
+    },
+    {
+      "id": "res_b_safe_bot",
+      "x": 990,
+      "y": 547,
+      "amount": 4400,
+      "radius": 24
+    },
+    {
+      "id": "res_mid_top",
+      "x": 600,
+      "y": 172,
+      "amount": 3600,
+      "radius": 24
+    },
+    {
+      "id": "res_mid_bot",
+      "x": 600,
+      "y": 547,
+      "amount": 3600,
+      "radius": 24
+    }
+  ],
+  "objectiveNodes": [
+    {
+      "id": "obj_top",
+      "x": 600,
+      "y": 100,
+      "radius": 46
+    },
+    {
+      "id": "obj_mid",
+      "x": 600,
+      "y": 360,
+      "radius": 60
+    },
+    {
+      "id": "obj_bot",
+      "x": 600,
+      "y": 619,
+      "radius": 46
+    }
+  ],
+  "spawnProfiles": {
+    "1v1": {
+      "teamA": [
+        {
+          "slot": 0,
+          "x": 124,
+          "y": 360
+        }
+      ],
+      "teamB": [
+        {
+          "slot": 0,
+          "x": 1076,
+          "y": 360
+        }
+      ]
+    }
+  }
+}
