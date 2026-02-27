@@ -1,19 +1,19 @@
 # VPS Deploy (Woo v4.2)
 
-## 1) Upgrade OpenClaw to pinned `2026.2.24` (canary -> main)
+## 1) Upgrade OpenClaw on Hostinger channel (canary -> main)
 
 ```bash
-/Users/0x404/Documents/Woo/ops/vps/upgrade_openclaw_v2026_2_24.sh
+/Users/0x404/Documents/Woo/ops/vps/upgrade_openclaw_hostinger_latest.sh
 ```
 
 This script will:
-- pull `alpine/openclaw:2026.2.24`
+- pull `ghcr.io/hostinger/hvps-openclaw:latest`
 - create rollback image + workspace snapshots
 - upgrade canary (`openclaw-ny6z-openclaw-1`) first
-- run doctor/health + control-loop validation
+- run health + control-loop validation
 - soak canary for configured ticks
 - promote to main (`openclaw-jhfj-openclaw-1`)
-- append `upgrade-audit.ndjson` records
+- keep restart order staggered (canary, then main)
 
 ## 2) Deploy Woo runtime artifacts from Mac
 
@@ -29,12 +29,25 @@ This script will:
 - bootstrap policy/log files with explicit role identity:
   - `openclaw-jhfj-openclaw-1` => `woo_main` (scheduler owner)
   - `openclaw-ny6z-openclaw-1` => `general=greed` (no scheduler)
-- restart containers
+- restart containers one-at-a-time with health gate
 
 ## 3) Verify runtime health + contracts
 
 ```bash
 /Users/0x404/Documents/Woo/ops/vps/verify_woo_runtime.sh
+```
+
+## 4) Staggered restart only (no sync restarts)
+
+```bash
+/Users/0x404/Documents/Woo/ops/vps/restart_woo_staggered.sh
+```
+
+## 5) Repair budget ledger snapshot drift (if needed)
+
+```bash
+docker exec openclaw-jhfj-openclaw-1 sh -lc 'PYTHONPATH=/data/.openclaw/workspace-sentinel/hive-runtime/src python3 /data/.openclaw/workspace-sentinel/hive-runtime/tools/repair_budget_usage.py --base-path /data/.openclaw/workspace-sentinel'
+docker exec openclaw-ny6z-openclaw-1 sh -lc 'PYTHONPATH=/data/.openclaw/workspace-sentinel/hive-runtime/src python3 /data/.openclaw/workspace-sentinel/hive-runtime/tools/repair_budget_usage.py --base-path /data/.openclaw/workspace-sentinel'
 ```
 
 ## Manual actions still required

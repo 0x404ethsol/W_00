@@ -32,6 +32,7 @@ def validate_policy(config: Dict[str, object]) -> list[str]:
     agents = config.get("agents", {})
     defaults = agents.get("defaults", {}) if isinstance(agents, dict) else {}
     model = defaults.get("model", {}) if isinstance(defaults, dict) else {}
+    subagents = defaults.get("subagents", {}) if isinstance(defaults, dict) else {}
     primary = str(model.get("primary", "")).lower() if isinstance(model, dict) else ""
     fallbacks = model.get("fallbacks", []) if isinstance(model, dict) else []
 
@@ -39,6 +40,14 @@ def validate_policy(config: Dict[str, object]) -> list[str]:
     for item in candidates:
         if "gemini-1.5" in item or "gemini 1.5" in item:
             issues.append("gemini_1_5_route_detected")
+
+    if isinstance(subagents, dict):
+        max_concurrent = int(subagents.get("maxConcurrent", 0) or 0)
+        max_spawn_depth = int(subagents.get("maxSpawnDepth", 0) or 0)
+        if max_concurrent > 30:
+            issues.append("subagent_concurrency_exceeds_reliability_cap")
+        if max_spawn_depth > 2:
+            issues.append("subagent_spawn_depth_exceeds_reliability_cap")
 
     gateway = config.get("gateway", {})
     if isinstance(gateway, dict):

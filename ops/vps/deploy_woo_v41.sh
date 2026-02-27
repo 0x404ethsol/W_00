@@ -96,14 +96,35 @@ ssh "$USER_NAME@$HOST" "\
 echo "[5/6] Bootstrapping runtime policy files in both containers..."
 ssh "$USER_NAME@$HOST" "\
   set -euo pipefail; \
+  RESEARCH_PORT=\$(docker inspect -f '{{range \$p, \$_ := .Config.ExposedPorts}}{{println \$p}}{{end}}' '$CONTAINER_RESEARCH' | head -n1 | cut -d/ -f1); \
   docker exec '$CONTAINER_MAIN' sh -lc 'PYTHONPATH=/data/.openclaw/workspace-sentinel/hive-runtime/src python3 /data/.openclaw/workspace-sentinel/hive-runtime/tools/bootstrap_hive_runtime.py --base-path /data/.openclaw/workspace-sentinel --workspace-path /data/.openclaw/workspace --obsidian-path /data/vault/brain --node-id woo-main-jhfj --node-role woo_main --scheduler-enabled'; \
-  docker exec '$CONTAINER_RESEARCH' sh -lc 'PYTHONPATH=/data/.openclaw/workspace-sentinel/hive-runtime/src python3 /data/.openclaw/workspace-sentinel/hive-runtime/tools/bootstrap_hive_runtime.py --base-path /data/.openclaw/workspace-sentinel --workspace-path /data/.openclaw/workspace --obsidian-path /data/vault/brain --node-id greed-ny6z --node-role general --general-name greed'; \
+  docker exec '$CONTAINER_RESEARCH' sh -lc \"PYTHONPATH=/data/.openclaw/workspace-sentinel/hive-runtime/src python3 /data/.openclaw/workspace-sentinel/hive-runtime/tools/bootstrap_hive_runtime.py --base-path /data/.openclaw/workspace-sentinel --workspace-path /data/.openclaw/workspace --obsidian-path /data/vault/brain --node-id greed-ny6z --node-role general --general-name greed --self-health-url http://127.0.0.1:\${RESEARCH_PORT}/health\"; \
   docker exec '$CONTAINER_MAIN' chown -R node:node /data/.openclaw/workspace-sentinel/hive-runtime /data/.openclaw/workspace-sentinel /data/.openclaw/workspace/RUNTIME_ROLE.md || true; \
   docker exec '$CONTAINER_RESEARCH' chown -R node:node /data/.openclaw/workspace-sentinel/hive-runtime /data/.openclaw/workspace-sentinel /data/.openclaw/workspace/RUNTIME_ROLE.md || true \
 "
 
-echo "[6/6] Restarting containers..."
-ssh "$USER_NAME@$HOST" "docker restart '$CONTAINER_MAIN' >/dev/null && docker restart '$CONTAINER_RESEARCH' >/dev/null && echo restart_ok"
+echo "[6/6] Restarting containers with staggered rollout..."
+ssh "$USER_NAME@$HOST" "\
+  set -euo pipefail; \
+  for c in '$CONTAINER_MAIN' '$CONTAINER_RESEARCH'; do \
+    echo restarting=\$c; \
+    docker restart \"\$c\" >/dev/null; \
+    attempts=0; \
+    until [ \"\$attempts\" -ge 30 ]; do \
+      attempts=\$((attempts+1)); \
+      running=\$(docker inspect -f '{{.State.Running}}' \"\$c\" 2>/dev/null || echo false); \
+      health=\$(docker inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' \"\$c\" 2>/dev/null || echo none); \
+      if [ \"\$running\" = \"true\" ] && { [ \"\$health\" = \"healthy\" ] || [ \"\$health\" = \"none\" ]; }; then \
+        echo healthy=\$c; \
+        break; \
+      fi; \
+      sleep 2; \
+    done; \
+    [ \"\$running\" = \"true\" ] || { echo failed_restart=\$c; exit 1; }; \
+    sleep 12; \
+  done; \
+  echo restart_ok \
+"
 
 echo "Done."
 echo "Next manual step on VPS: install Google Tier1 key securely:"

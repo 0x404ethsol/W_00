@@ -38,9 +38,9 @@
       },
       "subagents": {
         "model": "vast-vllm/qwen3-swarm-32b",
-        "maxConcurrent": 60,
-        "maxSpawnDepth": 3,
-        "maxChildrenPerAgent": 15,
+        "maxConcurrent": 30,
+        "maxSpawnDepth": 2,
+        "maxChildrenPerAgent": 6,
         "archiveAfterMinutes": 30
       },
       "heartbeat": {

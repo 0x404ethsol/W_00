@@ -11,6 +11,7 @@ from rts_pmf.hive_runtime import (
     can_summon_captain,
     default_agent_registry,
     default_policy_documents,
+    default_swarm_policy,
     default_summon_policy,
     default_zvec_policy,
     is_model_allowed,
@@ -190,6 +191,14 @@ class HiveRuntimeTests(unittest.TestCase):
         )
         self.assertTrue(decision.allowed)
         self.assertEqual(decision.degrade_mode, "critical_accuracy_override")
+
+    def test_reliability_first_swarm_cap_is_30(self) -> None:
+        policy = default_swarm_policy()
+        self.assertEqual(policy.max_agents, 30)
+        self.assertTrue(policy.ramp_stages)
+        self.assertTrue(all(int(stage["max_agents"]) <= 30 for stage in policy.ramp_stages))
+        self.assertGreaterEqual(policy.spawn_gates.get("min_success_rate", 0.0), 0.95)
+        self.assertGreaterEqual(int(policy.spawn_gates.get("min_soak_ticks", 0)), 4)
 
 
 if __name__ == "__main__":

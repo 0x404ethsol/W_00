@@ -193,6 +193,8 @@ class CostGatesPolicy:
 class WebBrowsingPolicy:
     google_tier1_enabled: bool
     google_tier1_key_file: str
+    brave_enabled: bool
+    brave_key_file: str
     webmcp_enabled: bool
     provider_priority: List[str]
     fallback_providers: List[str]
@@ -445,22 +447,21 @@ def default_ensemble_policy() -> EnsemblePolicy:
 def default_swarm_policy() -> SwarmPolicy:
     return SwarmPolicy(
         ramp_stages=[
-            {"name": "stage_a", "max_agents": 60, "min_queue_depth": 20},
-            {"name": "stage_b", "max_agents": 120, "min_queue_depth": 40},
-            {"name": "stage_c", "max_agents": 300, "min_queue_depth": 80},
-            {"name": "stage_d", "max_agents": 900, "min_queue_depth": 160},
+            {"name": "stage_a", "max_agents": 10, "min_queue_depth": 8},
+            {"name": "stage_b", "max_agents": 20, "min_queue_depth": 20},
+            {"name": "stage_c", "max_agents": 30, "min_queue_depth": 35},
         ],
-        max_agents=900,
+        max_agents=30,
         spawn_gates={
-            "min_success_rate": 0.92,
-            "max_p95_latency_ms": 4500.0,
-            "max_cost_per_success_usd": 0.12,
-            "min_soak_ticks": 2.0,
+            "min_success_rate": 0.97,
+            "max_p95_latency_ms": 3500.0,
+            "max_cost_per_success_usd": 0.08,
+            "min_soak_ticks": 6.0,
         },
         rollback_gates={
-            "min_success_rate": 0.85,
-            "max_error_rate": 0.10,
-            "max_p95_latency_ms": 7000.0,
+            "min_success_rate": 0.92,
+            "max_error_rate": 0.05,
+            "max_p95_latency_ms": 5000.0,
         },
     )
 
@@ -481,6 +482,8 @@ def default_web_browsing_policy() -> WebBrowsingPolicy:
     return WebBrowsingPolicy(
         google_tier1_enabled=True,
         google_tier1_key_file="/data/.openclaw/secrets/google_tier1_api_key",
+        brave_enabled=True,
+        brave_key_file="/data/.openclaw/secrets/brave_api_key",
         webmcp_enabled=True,
         provider_priority=["google_tier1", "webmcp", "exa", "brave"],
         fallback_providers=["webmcp", "exa", "brave"],
@@ -790,6 +793,27 @@ def default_policy_documents() -> Dict[str, Dict[str, object]]:
                 "obsidian_authoritative_memory",
                 "safe_continuity_over_aggression",
             ],
+            "fleet_scale_policy": {
+                "mode": "reliability_first",
+                "max_active_agents": 30,
+                "max_scale_step": 10,
+                "require_zero_unhealthy_generals": True,
+                "required_stable_windows_before_scale": 2,
+            },
+            "general_promotion_gates": {
+                "stability_window_days": 7,
+                "max_sev2_incidents": 0,
+                "max_rollbacks": 0,
+                "min_skill_outcome_score": 0.70,
+                "max_skill_error_rate": 0.10,
+                "min_runs_per_general": 14,
+            },
+            "skill_mastery_policy": {
+                "enabled": True,
+                "focus_generals": ["greed", "beru"],
+                "skills_per_day": 3,
+                "allow_weekly_patch_candidates": True,
+            },
         },
         "summon-policy.yaml": asdict(default_summon_policy()),
         "memory-policy.yaml": asdict(default_memory_policy()),

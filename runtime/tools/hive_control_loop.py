@@ -37,6 +37,7 @@ from rts_pmf.hive_runtime import (
 
 DEFAULT_MIN_QUEUE_DEPTH = 12
 DEFAULT_TIMEOUT_MS = 1500
+DEFAULT_ABSOLUTE_SWARM_CAP = 30
 SKILL_DEBT_REQUIRED = [
     "marketing",
     "ai_influencer_building",
@@ -292,15 +293,19 @@ def _window_spend_today(rows: List[Dict[str, object]]) -> Dict[str, float]:
     today = _today_utc()
     tokens = 0
     usd = 0.0
+    seen_today = False
     for row in rows:
         date = str(row.get("date", "")).strip()
         if date != today:
             continue
-        tokens += _safe_int(row.get("tokens_used", 0), 0)
-        usd += _safe_float(row.get("usd_estimate", 0.0), 0.0)
+        seen_today = True
+        # budget-usage rows store cumulative snapshots; take the latest/highest
+        # instead of summing snapshots from every tick.
+        tokens = max(tokens, _safe_int(row.get("tokens_used", 0), 0))
+        usd = max(usd, _safe_float(row.get("usd_estimate", 0.0), 0.0))
     return {
-        "tokens": float(tokens),
-        "usd": round(usd, 6),
+        "tokens": float(tokens if seen_today else 0),
+        "usd": round(usd if seen_today else 0.0, 6),
     }
 
 
@@ -334,7 +339,7 @@ def _normalized_swarm_stages(raw: object) -> List[Dict[str, object]]:
 
 def _select_swarm_stage(queue_depth: int, stages: List[Dict[str, object]]) -> Dict[str, object]:
     if not stages:
-        return {"name": "stage_a", "max_agents": 60, "min_queue_depth": 0}
+        return {"name": "stage_a", "max_agents": 10, "min_queue_depth": 0}
     chosen = stages[0]
     for stage in stages:
         if queue_depth >= int(stage["min_queue_depth"]):
@@ -581,6 +586,10 @@ def run_tick(base_path: Path, *, allow_mutations: bool) -> Dict[str, object]:
     ]
     for task in pending_tasks[:20]:
         task_id = str(task.get("task_id", "unknown"))
+        decision_key = idempotency_key({"task_id": task_id, "date": _today_utc()})
+        if decision_key in existing_decision_keys:
+            continue
+
         lane = str(task.get("lane", "learning")).strip().lower()
         estimated_tokens = _safe_int(task.get("estimated_tokens"), _lane_token_estimate(lane))
         requested_route = str(task.get("route_hint", _default_route_for_lane(lane))).strip().lower()
@@ -624,10 +633,6 @@ def run_tick(base_path: Path, *, allow_mutations: bool) -> Dict[str, object]:
             usd_used_today = round(usd_used_today + est_usd, 6)
         else:
             blocked_tasks += 1
-
-        decision_key = idempotency_key({"task_id": task_id, "date": _today_utc()})
-        if decision_key in existing_decision_keys:
-            continue
 
         decision_store.append(
             {
@@ -694,13 +699,56 @@ def run_tick(base_path: Path, *, allow_mutations: bool) -> Dict[str, object]:
     previous_stage = str(state.get("swarm_stage", "")).strip().lower()
     previous_idx = _swarm_stage_index(stage_rows, previous_stage)
     selected_idx = _swarm_stage_index(stage_rows, str(selected_stage.get("name", "stage_a")))
-    stage_escalated = selected_idx > previous_idx >= 0
     decisions_total = max(1, decisions_written)
-    success_rate = max(0.0, min(1.0, float(decisions_written - blocked_tasks) / float(decisions_total)))
+    if decisions_written == 0:
+        success_rate = 1.0 if blocked_tasks == 0 else 0.0
+    else:
+        success_rate = max(0.0, min(1.0, float(decisions_written - blocked_tasks) / float(decisions_total)))
+    error_rate = max(0.0, 1.0 - success_rate)
+    spawn_gates = swarm_policy.get("spawn_gates", {})
+    rollback_gates = swarm_policy.get("rollback_gates", {})
+    min_success_rate_for_scale = _safe_float(
+        spawn_gates.get("min_success_rate") if isinstance(spawn_gates, dict) else 0.97,
+        0.97,
+    )
+    max_error_rate_for_scale = _safe_float(
+        rollback_gates.get("max_error_rate") if isinstance(rollback_gates, dict) else 0.05,
+        0.05,
+    )
+    min_soak_ticks = max(
+        1,
+        _safe_int(
+            spawn_gates.get("min_soak_ticks") if isinstance(spawn_gates, dict) else 6,
+            6,
+        ),
+    )
+
+    stable_now = len(unhealthy) == 0 and blocked_tasks == 0 and success_rate >= min_success_rate_for_scale
+    stable_now = stable_now and error_rate <= max_error_rate_for_scale
+    stable_ticks = _safe_int(state.get("swarm_stable_ticks"), 0)
+    stable_ticks = stable_ticks + 1 if stable_now else 0
+
+    effective_stage = selected_stage
+    stage_escalation_allowed = selected_idx > previous_idx >= 0 and stable_ticks >= min_soak_ticks
+    if previous_idx >= 0:
+        if selected_idx > previous_idx:
+            if stage_escalation_allowed:
+                next_idx = min(previous_idx + 1, selected_idx)
+                effective_stage = stage_rows[next_idx]
+            else:
+                effective_stage = stage_rows[previous_idx]
+        elif selected_idx < previous_idx:
+            effective_stage = selected_stage
+
+    effective_idx = _swarm_stage_index(stage_rows, str(effective_stage.get("name", "stage_a")))
+    stage_escalated = effective_idx > previous_idx >= 0
+
+    configured_cap = max(1, _safe_int(swarm_policy.get("max_agents"), DEFAULT_ABSOLUTE_SWARM_CAP))
+    hard_cap = min(configured_cap, DEFAULT_ABSOLUTE_SWARM_CAP)
     spawn_count = min(
-        max(1, int(selected_stage.get("max_agents", 60))),
+        max(1, int(effective_stage.get("max_agents", 10))),
         max(1, queue_depth),
-        max(1, _safe_int(swarm_policy.get("max_agents"), 900)),
+        hard_cap,
     )
     swarm_store.append(
         {
@@ -708,10 +756,13 @@ def run_tick(base_path: Path, *, allow_mutations: bool) -> Dict[str, object]:
             "date": _today_utc(),
             "task_id": f"swarm_tick_{int(time.time())}",
             "spawn_count": spawn_count,
-            "stage": str(selected_stage.get("name", "stage_a")),
+            "stage": str(effective_stage.get("name", "stage_a")),
             "success_rate": round(success_rate, 4),
+            "error_rate": round(error_rate, 4),
             "token_spend": tokens_used_today,
             "escalated": stage_escalated,
+            "escalation_allowed": stage_escalation_allowed,
+            "stable_ticks": stable_ticks,
             "queue_depth": queue_depth,
         }
     )
@@ -759,10 +810,14 @@ def run_tick(base_path: Path, *, allow_mutations: bool) -> Dict[str, object]:
             "tool_route_background": str(tool_routing.get("background_tool", "openclaw")),
             "web_browsing_primary": str((web_browsing_policy.get("provider_priority", ["google_tier1"])[0])),
             "web_browsing_webmcp_enabled": bool(web_browsing_policy.get("webmcp_enabled", True)),
+            "web_browsing_brave_enabled": bool(web_browsing_policy.get("brave_enabled", True)),
             "ensemble_enabled": True,
-            "swarm_stage": str(selected_stage.get("name", "stage_a")),
+            "swarm_stage": str(effective_stage.get("name", "stage_a")),
             "google_tier1_key_file_present": Path(
                 str(web_browsing_policy.get("google_tier1_key_file", "/data/.openclaw/secrets/google_tier1_api_key"))
+            ).exists(),
+            "brave_key_file_present": Path(
+                str(web_browsing_policy.get("brave_key_file", "/data/.openclaw/secrets/brave_api_key"))
             ).exists(),
         }
     )
@@ -772,7 +827,8 @@ def run_tick(base_path: Path, *, allow_mutations: bool) -> Dict[str, object]:
     state["last_runs"]["hourly_control_loop"] = time.time()
     state["tokens_spend_today"] = tokens_used_today
     state["budget_spend_today_usd"] = round(usd_used_today, 6)
-    state["swarm_stage"] = str(selected_stage.get("name", "stage_a"))
+    state["swarm_stage"] = str(effective_stage.get("name", "stage_a"))
+    state["swarm_stable_ticks"] = stable_ticks
     state_path.write_text(json.dumps(state, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
     summary = {
@@ -787,8 +843,11 @@ def run_tick(base_path: Path, *, allow_mutations: bool) -> Dict[str, object]:
         "blocked_tasks": blocked_tasks,
         "decisions_written": decisions_written,
         "ensemble_records_written": ensemble_records_written,
-        "swarm_stage": str(selected_stage.get("name", "stage_a")),
+        "swarm_stage": str(effective_stage.get("name", "stage_a")),
         "swarm_spawn_cap": spawn_count,
+        "swarm_hard_cap": hard_cap,
+        "swarm_stable_ticks": stable_ticks,
+        "swarm_escalation_allowed": stage_escalation_allowed,
         "tokens_spend_today": tokens_used_today,
         "budget_spend_today_usd": round(usd_used_today, 6),
         "quarantined_generals": sorted(set(state.get("quarantined_generals", []))),

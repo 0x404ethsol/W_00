@@ -55,6 +55,7 @@ def _apply_runtime_identity(
     general_name: str,
     node_id: str,
     scheduler_enabled: bool,
+    self_health_url: str,
 ) -> None:
     identity_payload = {
         "version": "v4.1",
@@ -88,9 +89,10 @@ def _apply_runtime_identity(
         row["health_endpoint"] = ""
         if node_role == "general" and general_name and general == general_name:
             row["execution_mode"] = "physical_local"
-            row["health_check_enabled"] = True
-            row["health_check_scope"] = "local_self"
-            row["health_endpoint"] = "http://127.0.0.1:8080/health"
+            if self_health_url:
+                row["health_check_enabled"] = True
+                row["health_check_scope"] = "local_self"
+                row["health_endpoint"] = self_health_url
     registry["agents"] = agents
     _write_json_yaml(registry_path, registry)
 
@@ -104,6 +106,7 @@ def bootstrap(
     general_name: str,
     node_id: str,
     scheduler_enabled: bool,
+    self_health_url: str,
 ) -> None:
     base_path.mkdir(parents=True, exist_ok=True)
     (base_path / "scorecards").mkdir(parents=True, exist_ok=True)
@@ -159,6 +162,7 @@ def bootstrap(
         general_name=general_name,
         node_id=node_id,
         scheduler_enabled=scheduler_enabled,
+        self_health_url=self_health_url,
     )
 
     for filename in NDJSON_FILES:
@@ -214,6 +218,11 @@ def main() -> None:
         action="store_true",
         help="Enable scheduler ownership on this node.",
     )
+    parser.add_argument(
+        "--self-health-url",
+        default="",
+        help="Health URL for physical local general (example: http://127.0.0.1:41203/health).",
+    )
     args = parser.parse_args()
     effective_scheduler = bool(args.scheduler_enabled) or args.node_role == "woo_main"
     bootstrap(
@@ -224,6 +233,7 @@ def main() -> None:
         general_name=str(args.general_name).strip().lower(),
         node_id=str(args.node_id).strip() or gethostname(),
         scheduler_enabled=effective_scheduler,
+        self_health_url=str(args.self_health_url).strip(),
     )
 
 
