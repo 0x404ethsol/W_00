@@ -197,8 +197,9 @@ class HiveRuntimeTests(unittest.TestCase):
         self.assertEqual(policy.max_agents, 30)
         self.assertTrue(policy.ramp_stages)
         self.assertTrue(all(int(stage["max_agents"]) <= 30 for stage in policy.ramp_stages))
+        self.assertEqual([int(stage["min_queue_depth"]) for stage in policy.ramp_stages], [0, 24, 48])
         self.assertGreaterEqual(policy.spawn_gates.get("min_success_rate", 0.0), 0.95)
-        self.assertGreaterEqual(int(policy.spawn_gates.get("min_soak_ticks", 0)), 4)
+        self.assertGreaterEqual(int(policy.spawn_gates.get("min_soak_ticks", 0)), 12)
 
 
 if __name__ == "__main__":

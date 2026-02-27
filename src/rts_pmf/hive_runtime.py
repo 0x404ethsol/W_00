@@ -447,21 +447,21 @@ def default_ensemble_policy() -> EnsemblePolicy:
 def default_swarm_policy() -> SwarmPolicy:
     return SwarmPolicy(
         ramp_stages=[
-            {"name": "stage_a", "max_agents": 10, "min_queue_depth": 8},
-            {"name": "stage_b", "max_agents": 20, "min_queue_depth": 20},
-            {"name": "stage_c", "max_agents": 30, "min_queue_depth": 35},
+            {"name": "stage_a", "max_agents": 10, "min_queue_depth": 0},
+            {"name": "stage_b", "max_agents": 20, "min_queue_depth": 24},
+            {"name": "stage_c", "max_agents": 30, "min_queue_depth": 48},
         ],
         max_agents=30,
         spawn_gates={
-            "min_success_rate": 0.97,
-            "max_p95_latency_ms": 3500.0,
-            "max_cost_per_success_usd": 0.08,
-            "min_soak_ticks": 6.0,
+            "min_success_rate": 0.98,
+            "max_p95_latency_ms": 3000.0,
+            "max_cost_per_success_usd": 0.07,
+            "min_soak_ticks": 12.0,
         },
         rollback_gates={
             "min_success_rate": 0.92,
             "max_error_rate": 0.05,
-            "max_p95_latency_ms": 5000.0,
+            "max_p95_latency_ms": 4500.0,
         },
     )
 
